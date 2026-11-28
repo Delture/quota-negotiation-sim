@@ -1,0 +1,21 @@
+{
+  "providers": {
+    "magpie": {
+      "baseUrl": "http://127.0.0.1:3425/v1",
+      "api": "openai-completions",
+      "apiKey": "magpie",
+      "authHeader": true,
+      "headers": {"x-openai-actor-authorization": "magpie"},
+      "models": [
+        {
+          "id": "workbuddy/deepseek-v4.1-flash",
+          "reasoning": true,
+          "thinkingLevelMap": {"off": "none"},
+          "compat": {"supportsReasoningEffort": true},
+          "contextWindow": 1000000,
+          "maxTokens": 2048
+        }
+      ]
+    }
+  }
+}
