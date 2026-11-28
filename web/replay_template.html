@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>园区配额交易回放</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #193040;
+      --muted: #536976;
+      --teal: #08766b;
+      --deep-teal: #124e51;
+      --tint: #e8f4f1;
+      --line: #d6e1e2;
+      --canvas: #f1f5f5;
+      --gold: #996018;
+      --red: #963e3b;
+      font: 16px/1.5 Inter, "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); }
+    [hidden] { display: none !important; }
+    button, select { font: inherit; color: inherit; }
+    button, select, a { -webkit-tap-highlight-color: transparent; }
+    button, select {
+      min-height: 40px; border: 1px solid #bececf; border-radius: 7px; background: white;
+    }
+    select { width: 100%; padding: 7px 27px 7px 10px; text-overflow: ellipsis; }
+    button { padding: 6px 12px; cursor: pointer; white-space: nowrap; }
+    button:hover:enabled, select:hover:enabled { border-color: var(--teal); }
+    button:focus-visible, select:focus-visible, a:focus-visible {
+      outline: 3px solid #2f8db0; outline-offset: 3px;
+    }
+    button:disabled, select:disabled { color: #78878b; cursor: default; background: #f1f4f4; }
+    h1, h2, p, ol { margin: 0; }
+    h1 { font-size: clamp(25px, 2.6vw, 37px); line-height: 1.22; letter-spacing: -.035em; }
+    h2 { font-size: clamp(19px, 1.6vw, 24px); line-height: 1.35; }
+    .wrap { width: min(1472px, 94%); margin: 0 auto; }
+    .masthead { background: white; border-bottom: 1px solid var(--line); }
+    .masthead .wrap, .identity, .selectors, .panel-head, .controls, .controls-group,
+    .legend, .company, .quota-values, .trade-terms, .welfare-change, .event-action {
+      display: flex; align-items: center;
+    }
+    .masthead .wrap { justify-content: space-between; gap: 24px; padding: 21px 0; }
+    .identity { gap: 13px; min-width: 0; }
+    .mark {
+      width: 48px; height: 48px; flex: none; display: flex; align-items: flex-end;
+      justify-content: center; gap: 4px; padding-bottom: 12px; border-radius: 12px; background: var(--deep-teal);
+    }
+    .mark i { width: 5px; height: 12px; border-radius: 1px; background: #a9dacf; }
+    .mark i:nth-child(2) { height: 19px; }
+    .mark i:nth-child(3) { height: 25px; background: #fff; }
+    .subtitle, .muted, .context, .legend { color: var(--muted); }
+    .subtitle { margin-top: 3px; font-size: 15px; }
+    .selectors { align-items: end; gap: 12px; }
+    .field { display: grid; gap: 4px; color: var(--muted); font-size: 14px; font-weight: 600; }
+    .field select { color: var(--ink); font-size: 16px; font-weight: 500; }
+    .run-field { width: clamp(220px, 26vw, 405px); }
+    .period-field { min-width: 162px; }
+    main { padding: 20px 0 40px; }
+    .kpis { display: grid; grid-template-columns: 1.16fr repeat(4, 1fr); gap: 12px; }
+    .kpi, .panel, .controls {
+      background: white; border: 1px solid var(--line); border-radius: 12px;
+      box-shadow: 0 2px 5px #16313406;
+    }
+    .kpi { padding: 15px clamp(13px, 1.5vw, 23px); }
+    .kpi .caption { font-size: 16px; font-weight: 600; }
+    .kpi .value { display: block; margin: 3px 0; font-size: clamp(30px, 2.8vw, 43px); font-weight: 720; line-height: 1.16; }
+    .context { font-size: 14px; }
+    .kpi.primary { background: var(--deep-teal); border-color: var(--deep-teal); color: white; }
+    .kpi.primary .context { color: #d0e8e4; }
+    .positive { color: var(--teal); }
+    .negative { color: var(--red); }
+    .controls { flex-wrap: wrap; justify-content: space-between; gap: 10px 18px; padding: 12px 18px; margin: 14px 0; }
+    .controls-group { flex-wrap: wrap; gap: 6px; }
+    .round-title { font-size: 19px; font-weight: 700; }
+    .round-buttons button { min-width: 44px; padding: 6px 9px; }
+    .round-buttons button[aria-pressed="true"] { background: var(--tint); border-color: var(--teal); color: #075e55; font-weight: 700; }
+    .play { min-width: 102px; color: white; background: var(--deep-teal); border-color: var(--deep-teal); }
+    .dashboard { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 14px; }
+    .panel { min-width: 0; padding: clamp(15px, 1.5vw, 23px); }
+    .panel-head { justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 13px; }
+    .panel-head .context { text-align: right; }
+    .legend { flex-wrap: wrap; gap: 5px 15px; margin-bottom: 12px; font-size: 14px; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 18px; height: 7px; background: var(--teal); border-radius: 2px; }
+    .swatch.limit { background: #d9e3e3; }
+    .swatch.threshold { height: 13px; width: 0; background: none; border-left: 2px dashed var(--gold); }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid #e1e8e8; }
+    th { font-weight: 600; }
+    thead th { color: var(--muted); font-size: 14px; border-bottom-color: var(--line); }
+    tbody tr:last-child > * { border-bottom: 0; }
+    .ledger { min-width: 485px; }
+    .ledger th:first-child, .ledger td:first-child { padding-left: 0; }
+    .ledger thead th:last-child, .ledger td:last-child { padding-right: 0; text-align: right; }
+    .ledger .quota-col { width: 38%; }
+    .company { gap: 7px; white-space: nowrap; }
+    .company-id {
+      display: inline-grid; place-items: center; flex: none; width: 27px; height: 27px;
+      font-weight: 700; font-size: 15px; color: #245658; background: #e7efef; border-radius: 6px;
+    }
+    .quota-values { justify-content: space-between; gap: 6px; font-size: 15px; }
+    .quota-values small { font-size: 14px; color: var(--gold); }
+    .plot { margin: 6px 0 2px; height: 8px; }
+    .rail { height: 100%; position: relative; border-radius: 3px; background: #dce6e6; }
+    .fill { height: 100%; border-radius: 3px; background: var(--teal); }
+    .tick { position: absolute; top: -3px; height: 14px; border-left: 2px dashed var(--gold); }
+    .utility, .bill { white-space: nowrap; }
+    .delta { display: block; font-size: 14px; }
+    .terms-caption, .trade-terms, .welfare-change { font-size: 15px; }
+    .trade-terms { flex-wrap: wrap; gap: 5px 20px; margin: 12px 0 5px; }
+    .detail-table { table-layout: fixed; }
+    .detail-table thead th:first-child { width: 21%; }
+    .detail-table th, .detail-table td { padding: 7px 4px; }
+    .detail-table td { font-weight: 600; }
+    .welfare-change { flex-wrap: wrap; gap: 5px 12px; padding: 9px 12px; background: var(--tint); border-radius: 7px; margin-top: 9px; }
+    .welfare-change strong { font-size: 19px; }
+    .welfare-change .gain { margin-left: auto; font-weight: 700; }
+    .empty { margin: 14px 0 0; padding: 18px; background: #f4f7f7; border-radius: 7px; color: var(--muted); }
+    .empty strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 17px; }
+    .ledger-empty { margin-bottom: 10px; }
+    .wide-panel { margin-top: 14px; }
+    .event-head, .event-row { display: grid; grid-template-columns: minmax(100px, .76fr) 1.34fr 1.65fr 1.25fr; gap: 10px 18px; }
+    .event-head { padding: 8px 12px; background: #f2f6f5; color: var(--muted); font-size: 14px; font-weight: 600; border-radius: 6px; }
+    .events { padding: 0; list-style: none; }
+    .event-row { align-items: start; padding: 12px; border-bottom: 1px solid var(--line); }
+    .event-row:last-child { border-bottom: 0; }
+    .event-action { flex-wrap: wrap; gap: 5px 8px; font-weight: 650; }
+    .event-row .terms { margin-top: 3px; color: var(--muted); font-size: 14px; }
+    .event-reason, .verdict-text, .terms { overflow-wrap: anywhere; white-space: pre-wrap; }
+    .verdict-text { margin-top: 3px; font-size: 15px; }
+    .status { display: inline-block; padding: 1px 7px; font-size: 14px; font-weight: 650; border-radius: 4px; background: #eaf0f1; color: #435661; }
+    .status.registered { color: #245476; background: #e4eef5; }
+    .status.accepted { color: #076252; background: #dff2eb; }
+    .status.rejected { color: var(--red); background: #f8eae6; }
+    .text-button { padding: 1px 0; border: 0; border-radius: 1px; min-height: 26px; background: transparent; color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+    .comparison th, .comparison td { padding: 12px; }
+    .comparison thead { background: #f2f6f5; }
+    .comparison td, .comparison thead th:not(:first-child) { text-align: right; }
+    .comparison td { font-size: 19px; font-weight: 650; }
+    .comparison .upper { color: #396b6e; background: #f3f8f7; }
+    @media (min-width: 1000px) and (max-height: 800px) {
+      .masthead .wrap { padding: 12px 0; }
+      main { padding-top: 14px; }
+      .kpi { padding-top: 10px; padding-bottom: 10px; }
+      .controls { margin: 10px 0; padding-top: 8px; padding-bottom: 8px; }
+      .panel { padding: 14px 17px; }
+      .panel-head { margin-bottom: 8px; }
+      .ledger th, .ledger td { padding-top: 7px; padding-bottom: 7px; }
+    }
+    @media (max-width: 1100px) {
+      .dashboard { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+      .panel { padding: 14px; }
+      .wrap { width: 96%; }
+      .kpis { gap: 8px; }
+    }
+    @media (max-width: 900px) {
+      .masthead .wrap { align-items: flex-start; flex-direction: column; gap: 14px; }
+      .wrap { width: 94%; }
+      .selectors { width: 100%; } .run-field { flex: 1; }
+      .dashboard { grid-template-columns: 1fr; }
+      .kpis { grid-template-columns: repeat(6, 1fr); }
+      .kpi { grid-column: span 2; } .kpi:nth-last-child(-n+2) { grid-column: span 3; }
+      .event-head, .event-row { grid-template-columns: .8fr 1.1fr 1.3fr 1.2fr; gap: 10px; }
+    }
+    @media (max-width: 620px) {
+      .masthead .wrap { padding: 16px 0; }
+      .selectors { flex-wrap: wrap; gap: 8px; }
+      .run-field { flex: 1 1 200px; min-width: 0; }
+      .period-field { min-width: 0; flex: 1 1 132px; }
+      main { padding-top: 12px; }
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+      .kpi, .kpi:nth-last-child(-n+2) { grid-column: span 1; }
+      .kpi.primary { grid-column: 1 / -1; }
+      .controls { padding: 12px; }
+      .round-buttons button { min-width: 37px; }
+      .controls-group { gap: 5px; }
+      .event-head { display: none; }
+      .event-row { grid-template-columns: 1fr; gap: 6px; padding: 14px 0; }
+      .event-reason::before { content: "企业理由　"; color: var(--muted); font-size: 14px; }
+      .verdict-text { display: inline; margin-left: 7px; }
+      .comparison { min-width: 540px; }
+      .panel-head { flex-wrap: wrap; gap: 5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <div class="identity">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div><h1>园区配额交易回放</h1><p class="subtitle" id="run-context"></p></div>
+      </div>
+      <div class="selectors">
+        <label class="field run-field">运行场次<select id="run-select"></select></label>
+        <label class="field period-field">供给时段<select id="period-select"></select></label>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript><p class="empty">请启用浏览器的 JavaScript 以播放本地回放。</p></noscript>
+    <section class="kpis" aria-label="当前时段关键指标">
+      <div class="kpi primary"><span class="caption">园区总福利 W</span><strong class="value" id="welfare">—</strong><span class="context" id="welfare-note"></span></div>
+      <div class="kpi"><span class="caption">较初始增量 ΔW</span><strong class="value" id="welfare-gain">—</strong><span class="context" id="initial-note"></span></div>
+      <div class="kpi"><span class="caption">距上界 W* − W</span><strong class="value" id="welfare-gap">—</strong><span class="context" id="upper-note"></span></div>
+      <div class="kpi"><span class="caption">时段总供给 Q</span><strong class="value" id="supply">—</strong><span class="context" id="supply-note"></span></div>
+      <div class="kpi"><span class="caption">累计成交笔数</span><strong class="value" id="trade-count">—</strong><span class="context" id="trade-note"></span></div>
+    </section>
+    <section class="controls" aria-label="轮次控制器">
+      <span class="round-title" id="round-title" aria-live="polite"></span>
+      <div id="round-buttons" class="controls-group round-buttons" role="group" aria-label="选择轮次"></div>
+      <div class="controls-group">
+        <button type="button" id="prev">上一轮</button>
+        <button type="button" id="next">下一轮</button>
+        <button type="button" class="play" id="play" aria-pressed="false">▶ 自动播放</button>
+      </div>
+    </section>
+    <div class="dashboard">
+      <section class="panel" aria-labelledby="ledger-title">
+        <div class="panel-head"><h2 id="ledger-title">五企业配额与收益</h2><span class="context" id="scale-note"></span></div>
+        <div class="legend" aria-hidden="true">
+          <span><i class="swatch"></i>当前配额 x</span>
+          <span><i class="swatch threshold"></i>关键阈值 m</span>
+          <span><i class="swatch limit"></i>需求上限 d</span>
+        </div>
+        <div class="table-scroll">
+          <table class="ledger" aria-label="企业配额、收益及预算">
+            <thead><tr><th scope="col">企业</th><th scope="col" class="quota-col">配额 x / d</th><th scope="col">收益 U</th><th scope="col">账单 / 预算</th></tr></thead>
+            <tbody id="ledger-body"></tbody>
+          </table>
+        </div>
+        <p class="empty ledger-empty" id="ledger-empty" hidden>该时段尚未保存企业快照。</p>
+      </section>
+      <section class="panel" id="trade-panel" tabindex="-1" aria-labelledby="trade-title">
+        <div class="panel-head"><h2 id="trade-title">成交详情</h2><span class="context" id="trade-context"></span></div>
+        <label class="field">选择成交<select id="trade-select"></select></label>
+        <div id="trade-detail"></div>
+      </section>
+    </div>
+    <section class="panel wide-panel" aria-labelledby="timeline-title">
+      <div class="panel-head"><h2 id="timeline-title">报价与谈判时间线</h2><span class="context" id="timeline-context"></span></div>
+      <div class="event-head" id="event-head" aria-hidden="true"><span>企业</span><span>动作与报价条件</span><span>企业理由</span><span>Python 控制器裁决</span></div>
+      <ol class="events" id="events" aria-label="按控制器裁决顺序排列的动作"></ol>
+      <p class="empty" id="events-empty"></p>
+    </section>
+    <section class="panel wide-panel" id="comparison-panel" aria-labelledby="comparison-title" hidden>
+      <div class="panel-head"><h2 id="comparison-title">实验对比</h2><span class="context" id="comparison-context">期末园区总福利 W · 缺测显示为 —</span></div>
+      <div class="table-scroll">
+        <table class="comparison"><thead><tr><th scope="col">实验情景</th><th scope="col">固定规则</th><th scope="col" id="comparison-agent">LLM</th><th scope="col" class="upper">全信息上界 W*</th><th scope="col" id="comparison-ablation">无理由消融</th></tr></thead><tbody id="comparison-body"></tbody></table>
+      </div>
+    </section>
+  </main>
+  <script>
+    window.__REPLAY_DATA__ = __REPLAY_DATA_JSON__;
+  </script>
+  <script>
+    "use strict";
+    const data = window.__REPLAY_DATA__;
+    const byId = id => document.getElementById(id);
+    const numberFormat = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 2 });
+    const format = value => Number.isFinite(value) ? numberFormat.format(value) : "—";
+    const signed = value => (value > 0 ? "+" : "") + format(value);
+    const gainClass = value => value > 0 ? "positive" : value < 0 ? "negative" : "";
+    const scenarioNames = {
+      normal_100: "常规供给 · Q=100", cut_85: "供给削减 · Q=85", tight_budget_100: "紧预算 · Q=100"
+    };
+    const methodNames = { rule: "固定规则", llm: "LLM", ablation: "无理由消融", upper_bound: "全信息上界" };
+    const actionNames = { offer: "报价", counter: "反报价", accept: "接受", reject: "拒绝", pass: "跳过" };
+    const statusNames = { registered: "已登记", accepted: "已成交", rejected: "已拒绝", passed: "已跳过" };
+
+    let run, snapshot, periodId, actions, trades, offers, availableRounds;
+    let round = 0;
+    let timer = null;
+
+    function element(tag, className = "", text = null) {
+      const result = document.createElement(tag);
+      if (className) result.className = className;
+      if (text !== null) result.textContent = text;
+      return result;
+    }
+
+    function methodKey(value) {
+      const name = String(value ?? "").toLowerCase();
+      if (/消融|无理由|ablation|(?:no|without)[ _-]?reason/.test(name)) return "ablation";
+      if (/规则|rule|baseline/.test(name)) return "rule";
+      if (/上界|optimal|oracle|upper|full[ _-]?info|w_star/.test(name)) return "upper_bound";
+      if (/llm|大模型|deepseek|workbuddy/.test(name)) return "llm";
+      return null;
+    }
+
+    function methodOf(meta) {
+      return meta.method ?? meta.strategy ?? meta.mode ?? "";
+    }
+
+    function noReason(meta) {
+      return meta.hide_reason === true || meta.no_reason === true || meta.with_reason === false ||
+        meta.ablation === true || methodKey(methodOf(meta)) === "ablation";
+    }
+
+    function runLabel(record) {
+      const meta = record.metadata;
+      const kind = noReason(meta) ? "ablation" : methodKey(methodOf(meta));
+      const model = meta.model ?? meta.model_name;
+      let label = methodNames[kind] || methodOf(meta) || (model ? "LLM" : "运行记录");
+      if (model && (kind === "llm" || kind === "ablation" || !methodOf(meta))) label += "（" + model + "）";
+      return "#" + record.id + " · " + label;
+    }
+
+    function company(id) {
+      const label = element("span", "company");
+      label.append(element("span", "company-id", id));
+      const name = snapshot?.enterprises[id]?.name;
+      if (name) label.append(element("span", "", name));
+      return label;
+    }
+
+    function selectRun(index) {
+      run = data.runs[index];
+      const scenario = run.run.metadata.scenario;
+      const rows = [...run.period_snapshots, ...run.actions, ...run.trades];
+      const ids = [...new Set(rows.map(row => row.period_idx))].sort((a, b) => a - b);
+      const schedule = run.period_snapshots.map(row => "Q=" + format(row.total_supply));
+      const context = schedule.length > 1 ? "时段供给 " + schedule.join(" → ") : scenarioNames[scenario] ?? scenario;
+      byId("run-context").textContent = ["五企业配额谈判", context].filter(Boolean).join(" · ");
+      const selector = byId("period-select");
+      selector.replaceChildren(...ids.map(id => {
+        const saved = run.period_snapshots.find(row => row.period_idx === id);
+        return new Option("时段 " + id + (saved ? " · Q=" + format(saved.total_supply) : ""), id);
+      }));
+      selector.disabled = ids.length === 0;
+      if (!ids.length) selector.add(new Option("暂无时段记录", ""));
+      selectPeriod(ids[0] ?? null);
+    }
+
+    function selectPeriod(id) {
+      stopPlayback();
+      periodId = id;
+      snapshot = run.period_snapshots.find(row => row.period_idx === id);
+      actions = run.actions.filter(row => row.period_idx === id);
+      trades = run.trades.filter(row => row.period_idx === id);
+      offers = new Map(actions.filter(row => row.offer).map(row => [row.offer.offer_id, row.offer]));
+      const recorded = [...actions, ...trades].map(row => row.round_idx);
+      availableRounds = id === null ? [] : [...new Set([0, ...recorded])].sort((a, b) => a - b);
+
+      const buttons = byId("round-buttons");
+      buttons.replaceChildren();
+      for (let i = 0; i <= data.max_rounds; i++) {
+        const button = element("button", "", "R" + i);
+        button.type = "button";
+        button.disabled = !availableRounds.includes(i);
+        button.setAttribute("aria-label", (i === 0 ? "R0 初始态" : "第 " + i + " 轮") + (button.disabled ? "，无记录" : ""));
+        button.addEventListener("click", () => { stopPlayback(); showRound(i); });
+        buttons.append(button);
+      }
+      const selector = byId("trade-select");
+      selector.replaceChildren(new Option(trades.length ? "选择一笔成交，跳至对应轮次" : "本时段暂无成交记录", ""));
+      selector.firstElementChild.disabled = true;
+      trades.forEach((trade, index) => {
+        const label = "R" + trade.round_idx + " · " + trade.seller_id + " 卖给 " + trade.buyer_id +
+          " · " + format(trade.qty) + " 单位 · " + trade.offer_id;
+        selector.add(new Option(label, index));
+      });
+      selector.disabled = trades.length === 0;
+      showRound(0);
+    }
+
+    function showRound(index, chosenTrade = null) {
+      round = index;
+      const toDate = trades.filter(trade => trade.round_idx <= round);
+      const thisRound = toDate.filter(trade => trade.round_idx === round);
+      const initial = snapshot?.initial_welfare ?? trades[0]?.welfare_before;
+      const welfare = toDate.length ? toDate[toDate.length - 1].welfare_after : initial;
+      const upper = run.welfare_bounds[periodId];
+      const change = welfare - initial;
+      const title = periodId === null ? "暂无轮次记录" : round === 0 ? "R0 · 初始态" : "第 " + round + " 轮";
+
+      byId("round-title").textContent = title;
+      Array.from(byId("round-buttons").children).forEach((button, i) => {
+        button.setAttribute("aria-pressed", String(i === round && periodId !== null));
+      });
+      const position = availableRounds.indexOf(round);
+      byId("prev").disabled = position <= 0;
+      byId("next").disabled = position < 0 || position + 1 >= availableRounds.length;
+      byId("play").disabled = availableRounds.length < 2;
+      byId("welfare").textContent = format(welfare);
+      byId("welfare-note").textContent = title + (round ? "结算后" : "");
+      byId("welfare-gain").textContent = signed(change);
+      byId("welfare-gain").className = "value " + gainClass(change);
+      byId("initial-note").textContent = "初始福利 W₀ = " + format(initial);
+      byId("welfare-gap").textContent = Number.isFinite(upper) ? format(upper - welfare) : "—";
+      byId("upper-note").textContent = Number.isFinite(upper) ? "全信息上界 W* = " + format(upper) : "该时段缺少上界数据";
+      byId("supply").textContent = format(snapshot?.total_supply);
+      byId("supply-note").textContent = "每家初始配额 " + format(snapshot?.initial_quota);
+      byId("trade-count").textContent = periodId === null ? "—" : format(toDate.length);
+      byId("trade-note").textContent = "本轮成交 " + format(thisRound.length) + " 笔";
+      byId("trade-context").textContent = "本轮 " + format(thisRound.length) + " 笔";
+      renderLedger(toDate);
+      renderTrade(chosenTrade ?? thisRound[0]);
+      renderEvents();
+    }
+
+    function renderLedger(toDate) {
+      const body = byId("ledger-body");
+      body.replaceChildren();
+      byId("ledger-empty").hidden = Boolean(snapshot);
+      byId("scale-note").textContent = "";
+      if (!snapshot) return;
+      const enterprises = Object.entries(snapshot.enterprises);
+      const maxDemand = Math.max(1, ...enterprises.map(([, info]) => info.d));
+      byId("scale-note").textContent = "配额共用刻度 0–" + maxDemand;
+      // 快照里的 quota、bill、utility 是期末值。R0 从本时段的初始账户重新开始。
+      const balances = {};
+      for (const [id, info] of enterprises) {
+        balances[id] = {quota: snapshot.initial_quota, bill: data.base_fee * snapshot.initial_quota, utility: info.initial_utility};
+      }
+      for (const trade of toDate) Object.assign(balances, trade.after);
+
+      for (const [id, info] of enterprises) {
+        const balance = balances[id];
+        const row = element("tr");
+        const name = element("th");
+        name.scope = "row";
+        name.append(company(id));
+        const quota = element("td");
+        const values = element("div", "quota-values");
+        values.append(element("b", "", format(balance.quota) + " / " + format(info.d)), element("small", "", "m " + format(info.m)));
+        const plot = element("div", "plot");
+        plot.setAttribute("aria-hidden", "true");
+        const rail = element("div", "rail");
+        const fill = element("div", "fill");
+        const tick = element("span", "tick");
+        rail.style.width = 100 * info.d / maxDemand + "%";
+        fill.style.width = 100 * balance.quota / Math.max(1, info.d) + "%";
+        tick.style.left = 100 * info.m / Math.max(1, info.d) + "%";
+        rail.append(fill, tick);
+        plot.append(rail);
+        quota.append(values, plot);
+        const utility = element("td", "utility");
+        const delta = balance.utility - info.initial_utility;
+        utility.append(element("b", "", format(balance.utility)), element("small", "delta " + gainClass(delta), "ΔU " + signed(delta)));
+        const bill = element("td", "bill");
+        bill.append(element("b", "", format(balance.bill)), element("span", "muted", " / " + format(info.B)));
+        row.append(name, quota, utility, bill);
+        body.append(row);
+      }
+    }
+
+    function renderTrade(trade) {
+      const detail = byId("trade-detail");
+      detail.replaceChildren();
+      byId("trade-select").value = trade ? String(trades.indexOf(trade)) : "";
+      if (!trade) {
+        const message = element("div", "empty");
+        message.append(element("strong", "", round === 0 && periodId !== null ? "尚处于初始分配" : "本轮没有成交记录"));
+        message.append(trades.length ? "可选择上方任一笔成交，查看买卖双方的结算。" : "成交后可在这里查看配额、账单与收益的变化。");
+        detail.append(message);
+        return;
+      }
+      const terms = element("div", "trade-terms");
+      terms.append(element("span", "", "成交数量 " + format(trade.qty)), element("span", "", "总补偿 " + format(trade.comp)));
+      const table = element("table", "detail-table");
+      const heading = table.createTHead().insertRow();
+      const parties = [trade.buyer_id, trade.seller_id];
+      const partyTitle = (role, id) => role + " " + id + " " + (snapshot?.enterprises[id]?.name ?? "");
+      for (const caption of ["指标", partyTitle("买方", parties[0]), partyTitle("卖方", parties[1])]) {
+        const cell = element("th", "", caption);
+        cell.scope = "col";
+        heading.append(cell);
+      }
+      const body = table.createTBody();
+      for (const [key, label] of [["quota", "配额 x"], ["bill", "账单"], ["utility", "收益 U"], ["delta_utility", "收益 ΔU"]]) {
+        const row = body.insertRow();
+        const cell = element("th", "", label);
+        cell.scope = "row";
+        row.append(cell);
+        for (const id of parties) {
+          if (key === "delta_utility") {
+            row.append(element("td", gainClass(trade.delta_utility[id]), signed(trade.delta_utility[id])));
+          } else {
+            row.append(element("td", "", format(trade.before[id][key]) + " → " + format(trade.after[id][key])));
+          }
+        }
+      }
+      const welfare = element("div", "welfare-change");
+      welfare.append(element("span", "", "园区福利 W"),
+        element("strong", "", format(trade.welfare_before) + " → " + format(trade.welfare_after)),
+        element("span", "gain " + gainClass(trade.delta_welfare), "ΔW " + signed(trade.delta_welfare)));
+      detail.append(terms, table, welfare);
+    }
+
+    function actionTerms(event) {
+      const submitted = event.submitted ?? {};
+      const original = offers.get(submitted.offer_id);
+      if (event.action === "offer" || event.action === "counter") {
+        const offer = event.offer ?? submitted;
+        const peer = offer.to_id ?? original?.from_id ?? "—";
+        const verb = { buy: "买入", sell: "卖出" }[offer.direction] ?? "报价";
+        const parts = ["向 " + peer + " " + verb + " " + format(offer.qty) + " 单位", "总补偿 " + format(offer.comp)];
+        if (offer.valid_until_round != null) parts.push("有效至 R" + offer.valid_until_round);
+        const ids = [submitted.offer_id, event.offer?.offer_id].filter(Boolean);
+        if (ids.length) parts.push(ids.join(" → "));
+        return parts.join(" · ");
+      }
+      if (event.action === "accept" || event.action === "reject") {
+        const terms = original ? "回应 " + original.from_id + " · " + format(original.qty) + " 单位 · 总补偿 " + format(original.comp) + " · " : "";
+        return terms + (submitted.offer_id ?? "未指定报价编号");
+      }
+      return "";
+    }
+
+    function renderEvents() {
+      const list = byId("events");
+      const events = actions.filter(event => event.round_idx === round);
+      list.replaceChildren();
+      byId("timeline-context").textContent = "R" + round + " · " + events.length + " 条动作 · 按裁决顺序";
+      byId("event-head").hidden = events.length === 0;
+      byId("events-empty").hidden = events.length > 0;
+      byId("events-empty").textContent = round === 0 && periodId !== null ? "初始配额已分配，本轮尚未提交谈判动作。" : "本轮没有动作记录。";
+      for (const event of events) {
+        const row = element("li", "event-row");
+        const action = element("div");
+        const title = element("div", "event-action", actionNames[event.action] ?? event.action ?? "未知动作");
+        if (event.status === "accepted") {
+          const trade = trades.find(item => item.round_idx === round && item.offer_id === event.offer_id);
+          if (trade) {
+            const link = element("button", "text-button", "查看成交");
+            link.type = "button";
+            link.addEventListener("click", () => {
+              stopPlayback();
+              renderTrade(trade);
+              byId("trade-panel").focus();
+            });
+            title.append(link);
+          }
+        }
+        action.append(title);
+        const terms = actionTerms(event);
+        if (terms) action.append(element("p", "terms", terms));
+        const reason = noReason(run.run.metadata) ? "无理由模式" : (event.submitted?.reason || "未附理由");
+        const verdict = element("div");
+        let status = statusNames[event.status] ?? "未记录";
+        if (event.status === "rejected") status = event.reason === "收件企业拒绝报价" ? "企业拒价" : "校验未通过";
+        verdict.append(element("span", "status " + event.status, status), element("p", "verdict-text", event.reason));
+        row.append(company(event.agent_id), action, element("p", "event-reason", reason), verdict);
+        list.append(row);
+      }
+    }
+
+    function stopPlayback() {
+      clearInterval(timer);
+      timer = null;
+      byId("play").textContent = "▶ 自动播放";
+      byId("play").setAttribute("aria-pressed", "false");
+    }
+
+    function stepRound(offset) {
+      const target = availableRounds[availableRounds.indexOf(round) + offset];
+      if (target !== undefined) showRound(target);
+    }
+
+    function togglePlayback() {
+      if (timer !== null) { stopPlayback(); return; }
+      const last = availableRounds[availableRounds.length - 1];
+      if (round === last) showRound(0);
+      byId("play").textContent = "Ⅱ 暂停";
+      byId("play").setAttribute("aria-pressed", "true");
+      timer = setInterval(() => {
+        stepRound(1);
+        if (round === last) stopPlayback();
+      }, 3000);
+    }
+
+    function finalWelfare(value, isBound) {
+      if (Number.isFinite(value)) return value;
+      const metrics = value?.metrics ?? value;
+      if (isBound) return metrics?.optimal_welfare ?? metrics?.w_star ?? metrics?.upper_bound ?? metrics?.final_welfare ?? metrics?.welfare ?? null;
+      return metrics?.final_welfare ?? metrics?.welfare ?? null;
+    }
+
+    function renderComparison(rows) {
+      if (!Array.isArray(rows)) return;
+      if (rows.length && rows.every(row => row?.agent_mode === "mock")) {
+        byId("comparison-agent").textContent = "离线模拟（mock）";
+        byId("comparison-ablation").textContent = "离线无理由";
+      }
+      if (rows.some(row => row?.runs_per_method > 1)) {
+        byId("comparison-context").textContent = "期末园区总福利 W · 各组逐场中位数";
+      }
+      const matrix = new Map(Object.keys(scenarioNames).map(key => [key, {}]));
+      for (const row of rows) {
+        if (!row?.scenario) continue;
+        if (!matrix.has(row.scenario)) matrix.set(row.scenario, {});
+        const cells = matrix.get(row.scenario);
+        const columns = {
+          rule: row.rule ?? row.rules ?? row.rule_welfare,
+          llm: row.llm ?? row.llm_welfare,
+          upper_bound: row.upper_bound ?? row.w_star ?? row.optimal_welfare ?? row.metrics?.optimal_welfare ?? row.metrics?.w_star,
+          ablation: row.ablation ?? row.no_reason ?? row.ablation_welfare
+        };
+        for (const [key, value] of Object.entries(columns)) {
+          const metric = finalWelfare(value, key === "upper_bound");
+          if (Number.isFinite(metric)) cells[key] = metric;
+        }
+        const method = noReason(row) ? "ablation" : methodKey(methodOf(row));
+        const metric = finalWelfare(row, method === "upper_bound");
+        if (method && Number.isFinite(metric)) cells[method] = metric;
+      }
+      for (const [scenario, cells] of matrix) {
+        const row = element("tr");
+        const label = element("th", "", scenarioNames[scenario] ?? scenario);
+        label.scope = "row";
+        row.append(label);
+        for (const key of ["rule", "llm", "upper_bound", "ablation"]) {
+          row.append(element("td", key === "upper_bound" ? "upper" : "", format(cells[key])));
+        }
+        byId("comparison-body").append(row);
+      }
+      byId("comparison-panel").hidden = false;
+    }
+
+    data.runs.forEach((entry, index) => byId("run-select").add(new Option(runLabel(entry.run), index)));
+    byId("run-select").addEventListener("change", event => selectRun(Number(event.target.value)));
+    byId("period-select").addEventListener("change", event => selectPeriod(Number(event.target.value)));
+    byId("trade-select").addEventListener("change", event => {
+      stopPlayback();
+      const trade = trades[Number(event.target.value)];
+      showRound(trade.round_idx, trade);
+    });
+    byId("prev").addEventListener("click", () => { stopPlayback(); stepRound(-1); });
+    byId("next").addEventListener("click", () => { stopPlayback(); stepRound(1); });
+    byId("play").addEventListener("click", togglePlayback);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) stopPlayback(); });
+    renderComparison(data.comparison);
+    selectRun(0);
+  </script>
+</body>
+</html>
