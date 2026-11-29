@@ -1,0 +1,100 @@
+name: Build Windows desktop
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: '1'
+      CGO_ENABLED: '0'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22.x'
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: desktop/go.mod
+          cache-dependency-path: desktop/go.sum
+
+      - name: Install build and test dependencies
+        run: |
+          python -m pip install pyinstaller
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm install --global --no-audit --no-fund @earendil-works/pi-coding-agent@1.7.0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm prefix --global >> $env:GITHUB_PATH
+      - name: Run Python tests
+        run: python -m unittest discover -s tests -v
+      - name: Bundle Python, Node, pi and the seed database
+        run: python build_portable.py --for-mygo
+      - name: Build single GUI executable
+        working-directory: desktop
+        run: |
+          go mod tidy
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          git diff --exit-code -- go.mod go.sum
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          go build -trimpath '-ldflags=-s -w -H=windowsgui' -o ../dist/QuotaNegotiation.exe .
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $exe = Get-Item ../dist/QuotaNegotiation.exe
+          "$($exe.Length) bytes | SHA-256 $((Get-FileHash $exe).Hash)" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
+      - name: Smoke-test with only Windows on PATH
+        run: |
+          $env:PATH = 'C:\Windows\System32;C:\Windows'
+          $json = & .\dist\QuotaNegotiation.exe --smoke-test | Out-String
+          $code = $LASTEXITCODE
+          Write-Output $json
+          if ($code -ne 0) { throw "Smoke test exited with $code" }
+          $r = $json | ConvertFrom-Json
+          if ($r.pi_ready -ne $true -or $r.pi_source -ne 'bundled' -or $r.pi_version -ne '1.7.0' -or $r.home_status -ne 200) {
+            throw 'Bundled pi or home page check failed'
+          }
+          $left = Get-Process -Name QuotaBackend,node -ErrorAction SilentlyContinue | Where-Object {
+            $_.Path -and $_.Path.StartsWith($r.runtime_dir + '\', [StringComparison]::OrdinalIgnoreCase)
+          }
+          if ($left) { throw "Bundled processes still running: $($left.Id)" }
+      - uses: actions/upload-artifact@v7
+        with:
+          name: QuotaNegotiation-Windows-x64
+          path: dist/QuotaNegotiation.exe
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: QuotaNegotiation-Windows-x64
+          path: dist
+      - name: Publish tagged executable
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $repo = $env:GITHUB_REPOSITORY
+          gh release view $tag --repo $repo *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag dist/QuotaNegotiation.exe --clobber --repo $repo
+          } else {
+            gh release create $tag dist/QuotaNegotiation.exe --verify-tag --generate-notes --title $tag --repo $repo
+          }

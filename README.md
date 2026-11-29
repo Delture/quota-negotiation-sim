@@ -15,6 +15,8 @@ pi --version
 
 ## 打开协商控制室
 
+Windows x64 单文件版可从私有仓库的 [Releases](https://github.com/Delture/quota-negotiation-sim/releases) 下载。登录有仓库访问权限的 GitHub 账号，下载附件 `QuotaNegotiation.exe`，双击即可打开暗色桌面窗口。程序内置 Python、Node.js 和 pi 1.7.0，窗口使用系统的 Microsoft Edge WebView2 Runtime。首次启动会解包到 `%LOCALAPPDATA%\QuotaNegotiation\runtime\<哈希前12位>\`，之后使用同一缓存。用户历史保存在 `%LOCALAPPDATA%\QuotaNegotiation\data\negotiation.db`，更新 EXE 后继续沿用。关闭窗口会同时关闭后端和谈判进程。
+
 拿到 `QuotaNegotiation-Portable.zip` 的同学可直接把整个压缩包解压到可写目录，双击 `QuotaNegotiation.exe`。包内自带 Python、Node.js 和 pi。浏览器会打开本机控制室，左侧“运行历史”里有五场可直接回放的记录。
 
 从源码启动时，在 PowerShell 中运行以下命令。
@@ -30,7 +32,7 @@ python app.py
 
 ## 构建 Windows 便携包
 
-在 64 位 Windows 构建机安装带 npm 的 Node.js（标准目录 `C:\Program Files\nodejs`）。脚本使用 PyInstaller 生成启动程序，拷入 Node.js，再用 npm 安装 pi 1.7.0 及运行依赖。
+在 64 位 Windows 构建机安装带 npm 的 Node.js（22.19 或更高版本）。脚本从 PATH 查找 `node.exe`，也支持标准安装目录。PyInstaller 生成启动程序后，脚本拷入 Node.js，再用 npm 安装 pi 1.7.0 及运行依赖。
 
 ~~~powershell
 uv pip install --python ..\.venv\Scripts\python.exe pyinstaller
@@ -40,6 +42,21 @@ uv pip install --python ..\.venv\Scripts\python.exe pyinstaller
 脚本默认读取 `output/negotiation.db` 中的五场演示。若需要从头准备预置库，可在网关开启时运行 `python run_experiment.py --demo --db output/seed.db`，选用新的文件名，然后用 `python build_portable.py --seed-db output/seed.db` 打包。
 
 构建结果是 `dist/QuotaNegotiation-Portable/` 和同级的 `QuotaNegotiation-Portable.zip`。分发时复制整个目录或 ZIP 即可。重新构建时，旧目录中新增的谈判数据和已导出的回放会备份到 `build/` 下，具体位置会显示在终端。
+
+## 构建单文件桌面版
+
+[Windows 构建工作流](https://github.com/Delture/quota-negotiation-sim/actions/workflows/build-windows.yml) 在推送 `main`、推送 `v*` 标签或手动运行时启动。Windows runner 使用 Python 3.12、Node.js 22 和 `desktop/go.mod` 指定的 Go 版本。它运行单元测试、构建 EXE，并在 PATH 只含 Windows 系统目录时实测内置 pi 和控制室首页。通过后可下载工作流中的 `QuotaNegotiation-Windows-x64` 产物。标签构建还会把同一个 EXE 发布到对应 Release。
+
+本地构建使用 MyGo v0.10.0、Go 1.27.3 和上节的 PyInstaller。在仓库根目录运行以下命令。
+
+~~~powershell
+..\.venv\Scripts\python.exe build_portable.py --for-mygo
+$env:CGO_ENABLED = '0'
+go -C desktop build -trimpath '-ldflags=-s -w -H=windowsgui' -o ../dist/QuotaNegotiation.exe .
+.\dist\QuotaNegotiation.exe --smoke-test | Out-String
+~~~
+
+单文件构建优先使用 `output/negotiation.db` 的快照，也可通过 `--seed-db` 指定种子库。干净检出时会离线生成双时段和紧预算两场规则谈判，因此 Release 首次打开就有两场可以回放。`--smoke-test` 会输出实际端口、运行时和数据库路径、pi 版本及首页状态。可用 `--port 18765` 指定测试端口。
 
 ## 运行实验
 

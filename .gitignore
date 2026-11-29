@@ -1,4 +1,6 @@
 .env
+.env.*
+!.env.example
 *.db
 *.db-journal
 *.db-shm
@@ -6,9 +8,13 @@
 __pycache__/
 .pytest_cache/
 .venv/
+node_modules/
+*.exe
 output/
 dist/
 build/
 *.spec
 data/
 replay_demo.html
+desktop/runtime.zip
+desktop/runtime.sha256

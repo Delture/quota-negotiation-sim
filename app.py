@@ -388,7 +388,7 @@ class LocalServer(ThreadingHTTPServer):
             self.app.close()
 
 
-def create_server(host="127.0.0.1", port=8765, db_path=None):
+def create_server(host="127.0.0.1", port=8765, db_path=None, *, exact_port=False):
     """绑定实际端口，可传 0 让操作系统分配；仅在端口占用时尝试下一个。"""
     if not 0 <= port <= 65535:
         raise ValueError("端口须在 0–65535 之间")
@@ -397,7 +397,7 @@ def create_server(host="127.0.0.1", port=8765, db_path=None):
             server = LocalServer((host, candidate))
             break
         except OSError as exc:
-            if candidate == 65535 or (exc.errno != errno.EADDRINUSE and
+            if exact_port or candidate == 65535 or (exc.errno != errno.EADDRINUSE and
                                       getattr(exc, "winerror", None) not in (10013, 10048)):
                 raise
     try:
@@ -415,6 +415,7 @@ def main(argv=None):
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--db", type=Path)
     parser.add_argument("--no-browser", action="store_true")
+    parser.add_argument("--port-file", type=Path, help="向桌面壳回报已绑定的端口，删除此文件即关闭服务")
     parser.add_argument("--check-portable", action="store_true", help="输出运行时和资源检查结果后退出")
     args = parser.parse_args(argv)
     if args.check_portable:
@@ -426,8 +427,16 @@ def main(argv=None):
         print(json.dumps(info, ensure_ascii=False, indent=2))
         return 0 if info["portable_ready"] else 1
 
-    with create_server(args.host, args.port, args.db) as server:
+    with create_server(args.host, args.port, args.db, exact_port=args.port_file is not None) as server:
         host, port = server.server_address[:2]
+        if args.port_file:
+            ready = args.port_file.with_suffix(".tmp")
+            ready.write_text(str(port), encoding="ascii")
+            ready.replace(args.port_file)
+            server.timeout = 0.2
+            while args.port_file.exists():
+                server.handle_request()
+            return 0
         if host in ("0.0.0.0", "::"):
             host = "localhost"
         url = f"http://{'[' + host + ']' if ':' in host else host}:{port}/"

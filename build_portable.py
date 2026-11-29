@@ -1,7 +1,8 @@
-"""为 Windows x64 装配带 Node、pi 和五场演示记录的绿色包。"""
+"""为 Windows x64 装配便携目录或 MyGo 的内嵌运行时。"""
 
 import argparse
 import filecmp
+import hashlib
 import os
 import shutil
 import sqlite3
@@ -34,23 +35,24 @@ GUIDE = """园区配额谈判 · Windows 便携版
 """
 
 
-def copy_seed(source, destination):
+def copy_seed(source, destination, *, require_demo=True):
     if not source.is_file():
         raise FileNotFoundError(f"找不到演示数据库 {source}。请先运行 run_experiment.py --demo。")
-    expected = [(name, mode, hidden, len(period_names(name))) for name, mode, hidden, _ in
-                make_plan(argparse.Namespace(demo=True, offline=False))]
     with closing(sqlite3.connect(source.resolve().as_uri() + "?mode=ro", uri=True)) as db:
         db.execute("BEGIN")
-        rows = db.execute("""
-            SELECT json_extract(metadata, '$.scenario'), json_extract(metadata, '$.mode'),
-                   json_extract(metadata, '$.hide_reason'),
-                   (SELECT COUNT(*) FROM period_snapshots WHERE run_id = runs.id)
-            FROM runs ORDER BY id
-        """).fetchall()
-        if rows != expected:
-            raise ValueError("预置库需要 --demo 生成的五场完整记录。可用 --seed-db 指定单独的演示库。")
+        if require_demo:
+            expected = [(name, mode, hidden, len(period_names(name))) for name, mode, hidden, _ in
+                        make_plan(argparse.Namespace(demo=True, offline=False))]
+            rows = db.execute("""
+                SELECT json_extract(metadata, '$.scenario'), json_extract(metadata, '$.mode'),
+                       json_extract(metadata, '$.hide_reason'),
+                       (SELECT COUNT(*) FROM period_snapshots WHERE run_id = runs.id)
+                FROM runs ORDER BY id
+            """).fetchall()
+            if rows != expected:
+                raise ValueError("预置库需要 --demo 生成的五场完整记录。可用 --seed-db 指定单独的演示库。")
         destination.parent.mkdir(parents=True, exist_ok=True)
-        if db.execute("PRAGMA journal_mode").fetchone()[0] == "wal":
+        if not require_demo or db.execute("PRAGMA journal_mode").fetchone()[0] == "wal":
             with closing(sqlite3.connect(destination)) as snapshot:
                 db.backup(snapshot)
         else:
@@ -85,12 +87,12 @@ def archive_package(package, archive):
         Path(path).replace(archive)
 
 
-def build(seed):
+def build(seed=None, *, for_mygo=False):
     if sys.platform != "win32":
         raise SystemExit("请在 Windows 上运行此构建脚本。")
-    node = Path(os.environ["ProgramFiles"]) / "nodejs/node.exe"
+    node = Path(shutil.which("node.exe") or Path(os.environ["ProgramFiles"]) / "nodejs/node.exe")
     if not node.is_file():
-        raise FileNotFoundError(f"构建机缺少 {node}，请安装带 npm 的 Node.js。")
+        raise FileNotFoundError("构建机缺少 node.exe，请安装带 npm 的 Node.js。")
     BUILD.mkdir(exist_ok=True)
     DIST.mkdir(exist_ok=True)
     target = DIST / NAME
@@ -98,18 +100,38 @@ def build(seed):
     with tempfile.TemporaryDirectory(prefix="portable-", dir=BUILD) as temp:
         work = Path(temp)
         package = work / NAME
-        copy_seed(seed, package / "data/negotiation.db")
+        source = seed if seed is not None else ROOT / "output/negotiation.db"
+        destination = package / ("seed/negotiation.db" if for_mygo else "data/negotiation.db")
+        if for_mygo and seed is None and not source.exists():
+            for scenario in ("two_period", "tight_budget_100"):
+                subprocess.run([sys.executable, ROOT / "run_experiment.py", "--mode", "rule",
+                                "--scenario", scenario, "--db", destination,
+                                "--export-html", work / "replay.html"], check=True, cwd=ROOT)
+        else:
+            copy_seed(source, destination, require_demo=not for_mygo)
+        exe_name = "QuotaBackend" if for_mygo else "QuotaNegotiation"
         subprocess.run([sys.executable, "-m", "PyInstaller", "--onedir", "--console", "--noupx",
-                        "--noconfirm", "--log-level", "WARN", "--name", "QuotaNegotiation",
-                        "--distpath", work, "--workpath", BUILD / "pyinstaller", "--specpath", BUILD,
+                        "--noconfirm", "--log-level", "WARN", "--name", exe_name,
+                        "--distpath", work, "--workpath", work / "pyinstaller", "--specpath", work,
                         ROOT / "app.py"], check=True, cwd=ROOT)
-        for entry in (work / "QuotaNegotiation").iterdir():
+        for entry in (work / exe_name).iterdir():
             entry.rename(package / entry.name)
         for relative in ASSETS:
             dest = package / relative
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / relative, dest)
         install_runtime(package, node)
+        if for_mygo:
+            desktop = ROOT / "desktop"
+            payload = Path(shutil.make_archive(str(work / "runtime"), "zip", root_dir=package))
+            with payload.open("rb") as stream:
+                digest = hashlib.file_digest(stream, "sha256").hexdigest()
+            checksum = work / "runtime.sha256"
+            checksum.write_text(digest + "\n", encoding="ascii")
+            payload.replace(desktop / "runtime.zip")
+            checksum.replace(desktop / checksum.name)
+            print(f"MyGo 运行时 {desktop / 'runtime.zip'} ({digest})")
+            return
         (package / "使用说明.txt").write_text(GUIDE, encoding="utf-8-sig")
         staged_zip = work / archive.name
         archive_package(package, staged_zip)
@@ -140,6 +162,7 @@ def build(seed):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--seed-db", type=Path, default=ROOT / "output/negotiation.db",
-                        help="用 --demo 生成的五场真实演示记录")
-    build(parser.parse_args().seed_db)
+    parser.add_argument("--seed-db", type=Path, help="指定预置库，默认读取 output/negotiation.db")
+    parser.add_argument("--for-mygo", action="store_true", help="生成 desktop/runtime.zip 和 SHA-256")
+    args = parser.parse_args()
+    build(args.seed_db, for_mygo=args.for_mygo)
