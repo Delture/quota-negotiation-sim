@@ -4,26 +4,83 @@ import json
 import math
 import os
 import queue
+import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import threading
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from time import monotonic
+from urllib.parse import urlsplit
 
 from config import ENTERPRISES, calc_bill, calc_utility
 
 
 ROOT = Path(__file__).resolve().parent
+PI_PACKAGE = Path("node_modules/@earendil-works/pi-coding-agent")
+PI_ENTRIES = ("dist/bundle/cli.js", "dist/cli.js")
 MODELS = {"magpie": "workbuddy/deepseek-v4.1-flash", "deepseek": "deepseek-flash"}
 TOKEN_FIELDS = ("input", "output", "cacheRead", "cacheWrite", "totalTokens")
 
 
+def application_root() -> Path:
+    return Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else ROOT
+
+
+def resource_path(relative: str) -> Path:
+    """绿色目录允许资源放在 exe 旁，也兼容 PyInstaller 自带的数据目录。"""
+    path = application_root() / relative
+    if path.is_file():
+        return path
+    return Path(getattr(sys, "_MEIPASS", ROOT)) / relative
+
+
+def _cli_in(folder):
+    return next((folder / PI_PACKAGE / name for name in PI_ENTRIES
+                 if (folder / PI_PACKAGE / name).is_file()), None)
+
+
+def resolve_pi_command() -> tuple[list[str], str]:
+    runtime = application_root() / "runtime"
+    node = runtime / "node/node.exe"
+    cli = _cli_in(runtime / "pi")
+    if node.is_file() and cli:
+        return [str(node), str(cli)], "bundled"
+    pi = shutil.which("pi.cmd") or shutil.which("pi")
+    return ([pi], "system") if pi else ([], "missing")
+
+
+def _node_path(cmd):
+    if len(cmd) == 2:
+        return cmd[0]
+    if cmd:
+        sibling = Path(cmd[0]).with_name("node.exe")
+        if sibling.is_file():
+            return str(sibling)
+    return shutil.which("node.exe") or shutil.which("node") or ""
+
+
+def get_runtime_info() -> dict:
+    cmd, source = resolve_pi_command()
+    version = ""
+    if cmd:
+        try:
+            probe = subprocess.run([*cmd, "--version"], capture_output=True, check=True,
+                                   encoding="utf-8", errors="replace", timeout=15,
+                                   creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            version = probe.stdout.strip()
+        except (OSError, subprocess.SubprocessError):
+            pass
+    return dict(pi_ready=bool(version), pi_source=source, pi_version=version,
+                node_path=_node_path(cmd), pi_cmd=cmd)
+
+
 def _deepseek_key():
     key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
-    path = ROOT / ".env"
+    path = application_root() / ".env"
     if not key and path.is_file():
         for line in path.read_text(encoding="utf-8-sig").splitlines():
             name, _, value = line.strip().removeprefix("export ").partition("=")
@@ -33,6 +90,58 @@ def _deepseek_key():
     if not key:
         raise ValueError("请在环境变量或项目 .env 中填写 DEEPSEEK_API_KEY")
     return key
+
+
+def validate_custom_settings(base_url, api_key, model, extra_headers):
+    if not isinstance(base_url, str) or not base_url.strip() or not base_url.strip().isprintable():
+        raise ValueError("请填写 Base URL")
+    try:
+        url = urlsplit(base_url.strip())
+        valid = url.scheme in ("http", "https") and url.hostname and url.username is None
+        if url.port == 0:
+            valid = False
+    except ValueError:
+        valid = False
+    if not valid:
+        raise ValueError("Base URL 需要填写 HTTP 或 HTTPS 接口地址，凭据请填入 API Key")
+    if not isinstance(model, str) or not model.strip() or not model.isprintable():
+        raise ValueError("请填写模型 ID")
+    if api_key is not None and (not isinstance(api_key, str) or any(c in api_key for c in "\0\r\n")):
+        raise ValueError("API Key 必须是单行文本")
+    if extra_headers is not None and (not isinstance(extra_headers, dict) or any(
+            not isinstance(k, str) or not re.fullmatch(r"[!#$%&'*+.^_`|~0-9a-zA-Z-]+", k)
+            or not isinstance(v, str) or any(c in v for c in "\0\r\n")
+            for k, v in extra_headers.items())):
+        raise ValueError("额外请求头须为合法的请求头名称和单行文本值")
+
+
+def _custom_config(env, base_url, api_key, model, extra_headers):
+    # pi 支持 $变量 和 !命令。用变量传递不透明的凭据，用户输入只作为字面值使用。
+    env["MARKET_PI_API_KEY"] = api_key or "no-key"
+    headers = {}
+    for n, (name, value) in enumerate((extra_headers or {}).items()):
+        variable = f"MARKET_PI_HEADER_{n}"
+        env[variable] = value
+        headers[name] = "$" + variable
+    compat = dict(supportsStore=False, supportsDeveloperRole=False, supportsReasoningEffort=False)
+    if urlsplit(base_url).hostname != "api.openai.com":
+        compat["maxTokensField"] = "max_tokens"
+    settings = dict(id=model, maxTokens=2048, compat=compat)
+    if model == MODELS["magpie"]:
+        # 该 Flash 模型需要显式关闭思考，才能在输出限额内给出 JSON 动作。
+        settings.update(reasoning=True, thinkingLevelMap={"off": "none"}, contextWindow=1000000)
+        compat["supportsReasoningEffort"] = True
+    provider = dict(baseUrl=base_url, api="openai-completions", apiKey="$MARKET_PI_API_KEY",
+                    authHeader=bool(api_key), models=[settings])
+    if headers:
+        provider["headers"] = headers
+    return {"providers": {"custom": provider}}
+
+
+def redact_credentials(text, values):
+    for secret in sorted({v for v in values if v}, key=len, reverse=True):
+        text = text.replace(secret, "[已隐藏]")
+    return text
 
 
 def _system_prompt(agent_id, hide_reason):
@@ -137,9 +246,11 @@ def _parse_action(text, hide_reason):
 class _PiProcess:
     """一家企业独用一个子进程。后台读管道，使 Windows 上的等待也能超时。"""
 
-    def __init__(self, cmd, env):
+    def __init__(self, cmd, env, model, cancelled):
         self.cmd = cmd
         self.env = env
+        self.model = model
+        self.cancelled = cancelled
         self.process = None
 
     def _send(self, **command):
@@ -147,20 +258,23 @@ class _PiProcess:
         self.process.stdin.flush()
 
     def _event(self, deadline):
-        remaining = deadline - monotonic()
-        if remaining <= 0:
-            raise TimeoutError("等待 pi RPC 超时")
-        try:
-            line = self.lines.get(timeout=remaining)
-        except queue.Empty:
-            raise TimeoutError("等待 pi RPC 超时") from None
-        if not line:
-            raise BrokenPipeError("pi 已关闭 RPC 输出")
-        return json.loads(line)
+        while not self.cancelled.is_set():
+            remaining = deadline - monotonic()
+            if remaining <= 0:
+                raise TimeoutError("等待 pi RPC 超时")
+            try:
+                line = self.lines.get(timeout=min(0.25, remaining))
+            except queue.Empty:
+                continue
+            if not line:
+                raise BrokenPipeError("pi 已关闭 RPC 输出")
+            return json.loads(line)
+        raise RuntimeError("谈判已停止")
 
     def _start(self, deadline, backend):
         self.process = subprocess.Popen(
-            self.cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, env=self.env,
+            self.cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=self.env,
+            cwd=self.env["PI_CODING_AGENT_DIR"],
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         self.lines = queue.Queue()
 
@@ -177,13 +291,14 @@ class _PiProcess:
             if event.get("id") == "state" and event["type"] == "response":
                 state = event.get("data", {})
                 model = state.get("model") or {}
-                if not event["success"] or (model.get("provider"), model.get("id")) != (
-                        backend, MODELS[backend]):
+                if not event["success"] or (model.get("provider"), model.get("id")) != (backend, self.model):
                     raise RuntimeError("pi 握手未选中指定模型")
                 return state
 
     def prompt(self, text, timeout, backend, usage):
         deadline = monotonic() + timeout
+        if self.cancelled.is_set():
+            raise RuntimeError("谈判已停止")
         if self.process is None:
             self._start(deadline, backend)
         self._send(type="prompt", id="round", message=text)
@@ -194,7 +309,7 @@ class _PiProcess:
             kind = event["type"]
             if kind == "response" and event.get("id") == "round":
                 if not event["success"] or event.get("data", {}).get("disposition") == "handled":
-                    raise RuntimeError(event.get("error", "pi 未启动模型推理"))
+                    raise RuntimeError("pi 未启动模型推理")
                 accepted = True
             elif kind == "message_end" and event["message"]["role"] == "assistant":
                 msg = event["message"]
@@ -203,7 +318,9 @@ class _PiProcess:
                 answer = "".join(part["text"] for part in msg["content"] if part["type"] == "text")
                 error = ""
                 if msg.get("stopReason") in ("error", "aborted"):
-                    error = msg.get("errorMessage") or "模型请求失败"
+                    # 网关的错误正文可能回显 Authorization，只保留有助排错的 HTTP 状态码。
+                    code = re.search(r"\b[45]\d\d\b", msg.get("errorMessage") or "")
+                    error = "模型请求失败" + (f"（HTTP {code[0]}）" if code else "，请检查接口、模型和凭据")
                 elif not answer and msg.get("stopReason") == "length":
                     error = "模型达到输出上限，未返回动作正文"
             elif kind == "agent_settled":
@@ -246,25 +363,50 @@ def _round_stats(start, calls, usage, errors):
 
 
 class PiAgentPool:
-    def __init__(self, backend="magpie", hide_reason=False, timeout=90):
-        if backend not in MODELS:
-            raise ValueError("backend 应为 magpie 或 deepseek")
-        pi = shutil.which("pi.cmd") or shutil.which("pi")
-        if not pi:
+    def __init__(self, backend="magpie", hide_reason=False, timeout=90, *,
+                 base_url: str | None = None, api_key: str | None = None,
+                 model: str | None = None, extra_headers: dict[str, str] | None = None):
+        if backend not in (*MODELS, "custom"):
+            raise ValueError("backend 应为 magpie、deepseek 或 custom")
+        if backend == "custom":
+            validate_custom_settings(base_url, api_key, model, extra_headers)
+            model = model.strip()
+        else:
+            model = MODELS[backend]
+        command, _ = resolve_pi_command()
+        if not command:
             raise FileNotFoundError("找不到 pi，请安装 @earendil-works/pi-coding-agent")
+        if os.name == "nt" and Path(command[0]).suffix.lower() in (".cmd", ".bat"):
+            # npm 的批处理会把参数再次交给 cmd 解析。优先直接用它对应的 node 和 JS。
+            cli, node = _cli_in(Path(command[0]).parent), _node_path(command)
+            if cli and node:
+                command = [node, str(cli)]
+            elif re.search(r'[%!^&|<>()"]', model):
+                raise ValueError("此系统 pi 批处理无法传递该模型 ID，请使用便携运行时")
         env = os.environ.copy()
+        config = None
         if backend == "deepseek":
-            env["DEEPSEEK_API_KEY"] = _deepseek_key()
+            api_key = api_key or _deepseek_key()
+            env["DEEPSEEK_API_KEY"] = api_key
+        elif backend == "custom":
+            config = json.dumps(_custom_config(env, base_url.strip(), api_key, model, extra_headers),
+                                ensure_ascii=False)
+        elif backend == "magpie":
+            config = resource_path("pi_config/models.json").read_text(encoding="utf-8")
         # pi 还会写 auth.json、models-store.json，所以在临时目录使用项目配置。
         self._profile = tempfile.TemporaryDirectory(prefix="market-pi-")
         env["PI_CODING_AGENT_DIR"] = self._profile.name
-        if backend == "magpie":
-            shutil.copyfile(ROOT / "pi_config/models.json", Path(self._profile.name) / "models.json")
-        cmd = [pi, "--mode", "rpc", "--no-session", "--no-tools", "--no-extensions",
+        if config is not None:
+            (Path(self._profile.name) / "models.json").write_text(config, encoding="utf-8")
+        cmd = [*command, "--mode", "rpc", "--no-session", "--no-tools", "--no-extensions",
                "--no-skills", "--no-context-files", "--no-mcp", "--offline", "--provider", backend,
-               "--model", MODELS[backend], "--thinking", "off"]
+               "--model", model, "--thinking", "off"]
         self.backend, self.hide_reason, self.timeout = backend, hide_reason, timeout
-        self._agents = {i: _PiProcess(cmd + ["--system-prompt", _system_prompt(i, hide_reason)], env)
+        self.model = model
+        self._cancelled = threading.Event()
+        self._secrets = (api_key, *(extra_headers or {}).values())
+        self._agents = {i: _PiProcess(cmd + ["--system-prompt", _system_prompt(i, hide_reason)],
+                                      env, model, self._cancelled)
                         for i in ENTERPRISES}
         self._executor = ThreadPoolExecutor(max_workers=5)
 
@@ -279,10 +421,14 @@ class PiAgentPool:
             # 超时后的迟到消息留在旧管道，下轮会建立全新的进程和队列。
             agent.close()
             reason = "timeout" if isinstance(exc, TimeoutError) else "parse_error"
-            detail = str(exc)
+            detail = redact_credentials(str(exc), self._secrets)
         else:
             try:
-                return _parse_action(reply, self.hide_reason), usage, None
+                action = _parse_action(reply, self.hide_reason)
+                for field in ("reason", "offer_id", "to_id", "from_id"):
+                    if field in action:
+                        action[field] = redact_credentials(action[field], self._secrets)
+                return action, usage, None
             except ValueError as exc:
                 reason, detail = "parse_error", str(exc)
         usage["timeouts" if reason == "timeout" else "parse_errors"] += 1
@@ -307,7 +453,12 @@ class PiAgentPool:
         for agent in self._agents.values():
             agent.close()
 
+    def cancel(self):
+        """唤醒等待 RPC 的工作线程，由拥有各管道的线程退出并回收子进程。"""
+        self._cancelled.set()
+
     def close(self):
+        self.cancel()
         self._executor.shutdown(wait=True)
         self.reset_period()
         self._profile.cleanup()
