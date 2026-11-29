@@ -4,7 +4,7 @@
 
 ## 运行环境
 
-在本目录打开 PowerShell。程序使用上一层课程目录的 Python 虚拟环境和 Python 标准库。真实模型组还需要全局安装的 pi CLI，本项目使用 1.7.0。
+在本目录打开 PowerShell。源码使用上一层课程目录的 Python 虚拟环境和 Python 标准库。从源码调用真实模型时，程序优先使用项目内的便携运行时，也可使用全局安装的 pi CLI 1.7.0。
 
 ~~~powershell
 ..\.venv\Scripts\python.exe --version
@@ -12,6 +12,34 @@ pi --version
 ~~~
 
 默认后端是本地 Magpie。请先启动网关，确认 `http://127.0.0.1:3425/v1` 可用。pi 读取 `pi_config/models.json`，调用模型 `workbuddy/deepseek-v4.1-flash`。规则和 mock 两种模式均可离线运行。
+
+## 打开协商控制室
+
+拿到 `QuotaNegotiation-Portable.zip` 的同学可直接把整个压缩包解压到可写目录，双击 `QuotaNegotiation.exe`。包内自带 Python、Node.js 和 pi。浏览器会打开本机控制室，左侧“运行历史”里有五场可直接回放的记录。
+
+从源码启动时，在 PowerShell 中运行以下命令。
+
+~~~powershell
+..\.venv\Scripts\Activate.ps1
+python app.py
+~~~
+
+在左侧展开“模型连接”，选择“自定义 OpenAI 兼容”，填入服务商的 Base URL、API Key 和 Model ID。需要额外请求头时，在“自定义 Header”中填写 JSON 对象。选择“Pi 五会话”和情景，点击“运行协商”。使用“固定规则”或“离线模拟”可以离线体验。
+
+服务默认使用 `http://127.0.0.1:8765/`。若端口已被占用，启动窗口会显示实际网址。可用 `python app.py --no-browser --port 18765` 手动指定端口并自行打开浏览器。结束时在启动窗口按 Ctrl+C。便携版把历史保存在 `data/negotiation.db`，导出的回放保存在 `data/exports/`。源码版也会沿用已有的 `output/negotiation.db`。
+
+## 构建 Windows 便携包
+
+在 64 位 Windows 构建机安装带 npm 的 Node.js（标准目录 `C:\Program Files\nodejs`）。脚本使用 PyInstaller 生成启动程序，拷入 Node.js，再用 npm 安装 pi 1.7.0 及运行依赖。
+
+~~~powershell
+uv pip install --python ..\.venv\Scripts\python.exe pyinstaller
+..\.venv\Scripts\python.exe build_portable.py
+~~~
+
+脚本默认读取 `output/negotiation.db` 中的五场演示。若需要从头准备预置库，可在网关开启时运行 `python run_experiment.py --demo --db output/seed.db`，选用新的文件名，然后用 `python build_portable.py --seed-db output/seed.db` 打包。
+
+构建结果是 `dist/QuotaNegotiation-Portable/` 和同级的 `QuotaNegotiation-Portable.zip`。分发时复制整个目录或 ZIP 即可。重新构建时，旧目录中新增的谈判数据和已导出的回放会备份到 `build/` 下，具体位置会显示在终端。
 
 ## 运行实验
 
@@ -70,6 +98,8 @@ notepad .env
 
 | 路径 | 用途 |
 | --- | --- |
+| `app.py`、`web/orca_app.html` | 本地网页服务和协商控制室 |
+| `build_portable.py` | 构建内置 Node.js 和 pi 的 Windows 便携包 |
 | `run_experiment.py` | 单场、演示和批量实验入口 |
 | `config.py`、`market.py` | 企业参数、情景、报价校验与结算 |
 | `baselines.py` | 规则策略、全信息上界、时段指标 |
@@ -79,4 +109,4 @@ notepad .env
 | `tests/` | 市场、策略、回放和主入口测试 |
 | `output/` | 本地生成的数据库、回放和批量结果 |
 
-默认数据库为 `output/negotiation.db`，可用 `--db` 指定路径。每场谈判追加一个运行编号，每次导出的页面只包含本次完成的场次。`--export-html` 默认写入 `output/replay_demo.html`，指定其他文件名即可保留先前的回放。
+命令行实验默认写入 `output/negotiation.db`，可用 `--db` 指定路径。每场谈判追加一个运行编号，每次导出的页面只包含本次完成的场次。`--export-html` 默认写入 `output/replay_demo.html`，指定其他文件名即可保留先前的回放。

@@ -7,4 +7,8 @@ __pycache__/
 .pytest_cache/
 .venv/
 output/
+dist/
+build/
+*.spec
+data/
 replay_demo.html
