@@ -12,7 +12,6 @@ import (
 	"os"
 	"path/filepath"
 	"strconv"
-	"strings"
 	"time"
 
 	"github.com/egoist/mygo"
@@ -36,6 +35,16 @@ type smokeReport struct {
 	Port       int    `json:"port"`
 	BackendPID uint32 `json:"backend_pid"`
 	HomeStatus int    `json:"home_status"`
+}
+
+// Windows may report the same file through a long path or its 8.3 alias.
+func sameFile(a, b string) bool {
+	first, err := os.Stat(a)
+	if err != nil {
+		return false
+	}
+	second, err := os.Stat(b)
+	return err == nil && os.SameFile(first, second)
 }
 
 func openWindow(url, root string) error {
@@ -106,8 +115,8 @@ func run(smoke bool, port int) (r smokeReport, err error) {
 	if !r.PiReady || r.PiSource != "bundled" || r.PiVersion != "1.7.0" {
 		return r, fmt.Errorf("pi 校验失败（ready=%t, source=%q, version=%q）", r.PiReady, r.PiSource, r.PiVersion)
 	}
-	if !strings.EqualFold(r.DBPath, database) ||
-		!strings.EqualFold(r.NodePath, filepath.Join(r.RuntimeDir, "runtime", "node", "node.exe")) {
+	if !sameFile(r.DBPath, database) ||
+		!sameFile(r.NodePath, filepath.Join(r.RuntimeDir, "runtime", "node", "node.exe")) {
 		return r, errors.New("后端返回的用户数据库或内置 Node 路径与启动参数不符")
 	}
 	home, err := client.Get(url)

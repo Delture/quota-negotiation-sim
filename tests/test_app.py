@@ -26,7 +26,7 @@ from pi_agents import PiAgentPool, get_runtime_info, resolve_pi_command
 class RuntimeTests(unittest.TestCase):
     def test_external_runtime_and_frozen_resources(self):
         with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
+            root = Path(folder).resolve()
             exe, assets = root / "园区应用.exe", root / "_internal"
             node = root / "runtime/node/node.exe"
             cli = root / "runtime/pi/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js"
@@ -58,8 +58,7 @@ class RuntimeTests(unittest.TestCase):
                     self.assertEqual(resolve_pi_command(), ([], "missing"))
 
     def test_source_database_fallback_and_frozen_default(self):
-        with tempfile.TemporaryDirectory() as folder, patch("pi_agents.ROOT", Path(folder)):
-            root = Path(folder)
+        with tempfile.TemporaryDirectory() as folder, patch("pi_agents.ROOT", Path(folder).resolve()) as root:
             default, legacy = root / "data/negotiation.db", root / "output/negotiation.db"
             self.assertEqual(app.default_db_path(), default)
             db.create_run(legacy, {"method": "rule"})
@@ -172,7 +171,7 @@ class HttpAppTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(set(runtime), {"pi_ready", "pi_source", "pi_version", "node_path", "db_path", "presets"})
         self.assertIs(type(runtime["pi_ready"]), bool)
-        self.assertEqual(Path(runtime["db_path"]), self.db_path)
+        self.assertTrue(Path(runtime["db_path"]).samefile(self.db_path))
         self.assertEqual([p["id"] for p in runtime["presets"]], ["custom", "magpie", "deepseek"])
         self.assertEqual([p["api_key"] for p in runtime["presets"]], ["", "magpie", ""])
         self.assertEqual(runtime["presets"][1]["extra_headers"], {"x-openai-actor-authorization": "magpie"})

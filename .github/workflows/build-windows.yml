@@ -65,7 +65,7 @@ jobs:
             throw 'Bundled pi or home page check failed'
           }
           $left = Get-Process -Name QuotaBackend,node -ErrorAction SilentlyContinue | Where-Object {
-            $_.Path -and $_.Path.StartsWith($r.runtime_dir + '\', [StringComparison]::OrdinalIgnoreCase)
+            $_.Id -eq $r.backend_pid -or $_.Path -eq $r.node_path
           }
           if ($left) { throw "Bundled processes still running: $($left.Id)" }
       - uses: actions/upload-artifact@v7
