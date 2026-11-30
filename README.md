@@ -15,7 +15,7 @@ pi --version
 
 ## 打开协商控制室
 
-Windows x64 单文件版可从私有仓库的 [Releases](https://github.com/Delture/quota-negotiation-sim/releases) 下载。登录有仓库访问权限的 GitHub 账号，下载附件 `QuotaNegotiation.exe`，双击即可打开暗色桌面窗口。程序内置 Python、Node.js 和 pi 1.7.0，窗口使用系统的 Microsoft Edge WebView2 Runtime。首次启动会解包到 `%LOCALAPPDATA%\QuotaNegotiation\runtime\<哈希前12位>\`，之后使用同一缓存。用户历史保存在 `%LOCALAPPDATA%\QuotaNegotiation\data\negotiation.db`，更新 EXE 后继续沿用。关闭窗口会同时关闭后端和谈判进程。
+Windows x64 单文件版可从本仓库的 [Releases](https://github.com/Delture/quota-negotiation-sim/releases) 下载附件 `QuotaNegotiation.exe`，双击即可打开暗色桌面窗口。程序内置 Python、Node.js 和 pi 1.7.0，窗口使用系统的 Microsoft Edge WebView2 Runtime。首次启动会解包到 `%LOCALAPPDATA%\QuotaNegotiation\runtime\<哈希前12位>\`，之后使用同一缓存。用户历史保存在 `%LOCALAPPDATA%\QuotaNegotiation\data\negotiation.db`，更新 EXE 后继续沿用。关闭窗口会同时关闭后端和谈判进程。
 
 拿到 `QuotaNegotiation-Portable.zip` 的同学可直接把整个压缩包解压到可写目录，双击 `QuotaNegotiation.exe`。包内自带 Python、Node.js 和 pi。浏览器会打开本机控制室，左侧“运行历史”里有五场可直接回放的记录。
 
