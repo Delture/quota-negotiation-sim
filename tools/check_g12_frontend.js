@@ -8,7 +8,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
-const workspace = fs.realpathSync(path.resolve(__dirname, '../..'));
+const workspace = fs.realpathSync(process.env.NEGO_WORKSPACE || path.resolve(__dirname, '..'));
 const args = process.argv.slice(2);
 const cacheOnly=args.includes('--evidence-cache-only');
 const option = key => {const i=args.indexOf(key);return i<0?null:args[i+1];};

@@ -1,11 +1,14 @@
-"""Application-controlled writes are confined to the explicitly authorized workspace."""
+"""Application-controlled writes are confined to the selected workspace."""
 from dataclasses import dataclass
 import os
 from pathlib import Path
 import sys
 import tempfile
 
-AUTHORIZED_WORKSPACE = Path(r'D:\AAA大三上\新建文件夹\NegoAgent仿真系统')
+def default_workspace():
+    if getattr(sys, 'frozen', False):
+        return Path(sys.executable).resolve().parent
+    return Path(__file__).resolve().parent
 
 
 @dataclass(frozen=True)
@@ -15,9 +18,7 @@ class RuntimePaths:
 
     @classmethod
     def create(cls, workspace=None, runtime=None):
-        root = Path(workspace or os.environ.get('NEGO_WORKSPACE') or AUTHORIZED_WORKSPACE).resolve()
-        if root != AUTHORIZED_WORKSPACE.resolve():
-            raise ValueError('workspace_not_authorized: 本交付仅允许用户指定的工作区')
+        root = Path(workspace or os.environ.get('NEGO_WORKSPACE') or default_workspace()).resolve()
         if not root.is_dir():
             raise ValueError('workspace must be an existing directory')
         candidate = Path(runtime or os.environ.get('NEGO_RUNTIME_ROOT') or root / 'data/runtime-g1.2')
@@ -68,4 +69,5 @@ class RuntimePaths:
 
 
 def isolated_temp_dir():
-    return RuntimePaths.create().directory(RuntimePaths.create().workspace / '.agent_tmp')
+    paths = RuntimePaths.create()
+    return paths.directory(paths.workspace / '.agent_tmp')

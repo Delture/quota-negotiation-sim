@@ -11,9 +11,10 @@ import sys
 import tempfile
 import unittest
 from uuid import uuid4
+from unittest.mock import patch
 
 from engine_v2 import advance
-from runtime_paths import RuntimePaths, AUTHORIZED_WORKSPACE, isolated_temp_dir
+from runtime_paths import RuntimePaths, default_workspace, isolated_temp_dir
 from scenario import preset
 from session import SessionService
 from storage_v2 import Store
@@ -84,12 +85,10 @@ class PathsRecoveryTests(unittest.TestCase):
         self.addCleanup(store.close)
         return store
 
-    def test_explicit_workspace_and_external_paths_rejected_before_write(self):
+    def test_external_paths_rejected_before_write(self):
         unauthorized = self.paths.workspace.parent / ('nego-outside-' + uuid4().hex)
         self.assertFalse(unauthorized.exists())
-        for operation in (lambda: RuntimePaths.create(self.paths.workspace.parent),
-                          lambda: RuntimePaths.create(self.paths.workspace / 'source-review'),
-                          lambda: RuntimePaths.create(runtime=unauthorized),
+        for operation in (lambda: RuntimePaths.create(runtime=unauthorized),
                           lambda: RuntimePaths.create(runtime='../' + unauthorized.name),
                           lambda: self.paths.directory(unauthorized),
                           lambda: self.paths.directory('../' + unauthorized.name),
@@ -97,7 +96,33 @@ class PathsRecoveryTests(unittest.TestCase):
             with self.subTest(operation=operation), self.assertRaises(ValueError):
                 operation()
         self.assertFalse(unauthorized.exists())
-        self.assertEqual(self.paths.checked('source-review/../.agent_tmp'), self.paths.workspace / '.agent_tmp')
+        self.assertEqual(self.paths.checked('nested/../.agent_tmp'), self.paths.workspace / '.agent_tmp')
+
+    def test_workspace_defaults_and_explicit_override(self):
+        alternative = self.root / '迁移 workspace'
+        alternative.mkdir()
+        with patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(RuntimePaths.create().workspace, default_workspace())
+            self.assertEqual(default_workspace(), Path(__file__).resolve().parent.parent)
+            with patch.dict(os.environ, NEGO_WORKSPACE=str(alternative)):
+                self.assertEqual(RuntimePaths.create().workspace, alternative)
+                self.assertEqual(RuntimePaths.create(self.root).workspace, self.root)
+        with patch.dict(os.environ, {}, clear=True), patch.object(sys, 'frozen', True, create=True), patch.object(sys, 'executable', str(alternative / 'NegoBackend-v2.exe')):
+            self.assertEqual(RuntimePaths.create().workspace, alternative)
+        self.assertFalse((alternative / 'data').exists())
+
+    def test_selected_workspace_keeps_runtime_and_database_inside(self):
+        alternative = self.root / 'relocated'
+        alternative.mkdir()
+        paths = RuntimePaths.create(alternative, 'data/custom')
+        self.assertEqual(paths.runtime, alternative / 'data/custom')
+        for target in (self.root / 'outside.db', '../outside.db'):
+            with self.subTest(target=target), self.assertRaises(ValueError):
+                Store(target, paths)
+        with self.assertRaises(ValueError):
+            RuntimePaths.create(alternative, self.root / 'outside-runtime')
+        self.assertFalse((self.root / 'outside.db').exists())
+        self.assertFalse((self.root / 'outside-runtime').exists())
 
     def test_junction_escape_rejected_without_external_write(self):
         result = junction_probe(self.paths, self.root / 'junction-check')
@@ -105,7 +130,7 @@ class PathsRecoveryTests(unittest.TestCase):
         self.assertFalse(result['external_probe_created'])
 
     def test_legacy_executable_preserved_hash(self):
-        executable = AUTHORIZED_WORKSPACE / 'QuotaNegotiation.exe'
+        executable = self.paths.workspace / 'QuotaNegotiation.exe'
         if not executable.exists():
             self.skipTest('Legacy executable is not distributed with the source checkout')
         self.assertTrue(executable.is_file())

@@ -4,7 +4,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const assert=require('node:assert/strict'),crypto=require('node:crypto');
-const workspace=fs.realpathSync(path.resolve(__dirname,'../..'));
+const workspace=fs.realpathSync(process.env.NEGO_WORKSPACE||path.resolve(__dirname,'..'));
 const sourcePath=path.resolve(__dirname,'../web/v2.js');
 const args=process.argv.slice(2),index=args.indexOf('--output');
 if(index<0||!args[index+1])throw Error('--output is required');

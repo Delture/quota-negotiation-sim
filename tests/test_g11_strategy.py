@@ -136,7 +136,7 @@ class CandidateTests(unittest.TestCase):
 
     def test_pruning_closed_chain_memory_preserves_twenty_cycle_actions_and_audits(self):
         """Pre-optimization equivalence oracle: old memory vs proposed projection."""
-        from tools.g11_research import scenario_case
+        from g11_fixtures import scenario_case
         removed = 0
         for count in (2, 5, 8):
             for limited in (False, True):

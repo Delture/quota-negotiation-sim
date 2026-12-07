@@ -19,7 +19,6 @@ jobs:
       PYTHONDONTWRITEBYTECODE: '1'
       NEGO_ENABLE_LIVE_TESTS: '0'
       CGO_ENABLED: '0'
-      G1_WORKSPACE: 'D:\AAA大三上\新建文件夹\NegoAgent仿真系统'
     defaults:
       run:
         shell: pwsh
@@ -33,67 +32,81 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22.x'
-      - name: Stage the explicitly authorized workspace
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: desktop/go.mod
+          cache: false
+      - name: Configure workspace-local temporary files and caches
         run: |
-          $source = Join-Path $env:G1_WORKSPACE 'source-review'
-          New-Item -ItemType Directory -Path $source -Force | Out-Null
-          Get-ChildItem -LiteralPath $env:GITHUB_WORKSPACE -Force | Copy-Item -Destination $source -Recurse -Force
-          $temporary = Join-Path $env:G1_WORKSPACE '.agent_tmp'
-          $cache = Join-Path $env:G1_WORKSPACE '.agent_cache'
+          $temporary = Join-Path $env:GITHUB_WORKSPACE '.agent_tmp'
+          $cache = Join-Path $env:GITHUB_WORKSPACE '.agent_cache'
           New-Item -ItemType Directory -Path $temporary,$cache -Force | Out-Null
+          "NEGO_WORKSPACE=$env:GITHUB_WORKSPACE" >> $env:GITHUB_ENV
           "TEMP=$temporary" >> $env:GITHUB_ENV
           "TMP=$temporary" >> $env:GITHUB_ENV
           "PIP_CACHE_DIR=$cache\pip" >> $env:GITHUB_ENV
           "PYINSTALLER_CONFIG_DIR=$cache\pyinstaller" >> $env:GITHUB_ENV
           "npm_config_cache=$cache\npm" >> $env:GITHUB_ENV
+          "GOCACHE=$cache\go-build" >> $env:GITHUB_ENV
+          "GOMODCACHE=$cache\go-mod" >> $env:GITHUB_ENV
+          "GOTMPDIR=$temporary" >> $env:GITHUB_ENV
+          'GOENV=off' >> $env:GITHUB_ENV
+          'GOTELEMETRY=off' >> $env:GITHUB_ENV
+          'GOTOOLCHAIN=local' >> $env:GITHUB_ENV
       - name: Run isolated offline Python regression
-        working-directory: 'D:\AAA大三上\新建文件夹\NegoAgent仿真系统\source-review'
         run: python -X utf8 -B -S tools/run_tests.py
       - name: Check frontend contracts without browser or model requests
-        working-directory: 'D:\AAA大三上\新建文件夹\NegoAgent仿真系统\source-review'
         run: |
-          node tools/check_g12_frontend.js --output ../.agent_tmp/ci-frontend.json
+          node tools/check_g12_frontend.js --output .agent_tmp/ci-frontend.json
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          node tools/check_g12_connection_editor.js --output ../.agent_tmp/ci-connection-editor.json
+          node tools/check_g12_connection_editor.js --output .agent_tmp/ci-connection-editor.json
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          node tools/check_g12_pagination.js --output ../.agent_tmp/ci-pagination.json
+          node tools/check_g12_pagination.js --output .agent_tmp/ci-pagination.json
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Install the build dependency
-        run: python -m pip install --disable-pip-version-check pyinstaller
-      - name: Build the G1.2 runtime and ordinary desktop
-        working-directory: 'D:\AAA大三上\新建文件夹\NegoAgent仿真系统\source-review'
-        run: python -X utf8 -B build_v2.py --tag ci
-      - name: Test the frozen desktop shell
-        working-directory: 'D:\AAA大三上\新建文件夹\NegoAgent仿真系统\source-review'
         run: |
-          $env:GOENV = 'off'
-          $env:GOTELEMETRY = 'off'
-          $env:GOTOOLCHAIN = 'local'
+          python -m venv .agent_tmp/build-venv
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & .\.agent_tmp\build-venv\Scripts\python.exe -m pip install --disable-pip-version-check pyinstaller
+      - name: Build the G1.2 runtime and ordinary desktop
+        run: .\.agent_tmp\build-venv\Scripts\python.exe -X utf8 -B build_v2.py --tag ci
+      - name: Test the frozen desktop shell
+        run: |
           $env:GOPROXY = 'off'
           $env:GOSUMDB = 'off'
-          $env:GOCACHE = Join-Path $env:G1_WORKSPACE '.agent_cache\go-build'
-          $env:GOMODCACHE = Join-Path $env:G1_WORKSPACE '.agent_cache\go-mod'
-          $env:GOTMPDIR = Join-Path $env:G1_WORKSPACE '.agent_tmp'
-          & (Join-Path $env:G1_WORKSPACE '.agent_cache\tools\go1.27.3\go\bin\go.exe') -C build/v2-ci/shell test -mod=readonly ./...
+          go -C build/v2-ci/shell test -mod=readonly ./...
       - name: Smoke-test the bundled backend with only Windows on PATH
-        working-directory: 'D:\AAA大三上\新建文件夹\NegoAgent仿真系统\source-review'
         run: |
-          $env:PATH = 'C:\Windows\System32;C:\Windows'
-          $runtime = Join-Path $env:G1_WORKSPACE 'data\ci-smoke'
-          $json = & .\dist\NegoAgent-v2.0-ci\NegoAgent-v2.0-check.exe --smoke-test --workspace $env:G1_WORKSPACE --runtime-root $runtime | Out-String
+          $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
+          $runtime = Join-Path $env:GITHUB_WORKSPACE 'data\ci-smoke'
+          $json = & .\dist\NegoAgent-v2.0-ci\NegoAgent-v2.0-check.exe --smoke-test --workspace $env:GITHUB_WORKSPACE --runtime-root $runtime | Out-String
           $code = $LASTEXITCODE
           Write-Output $json
           if ($code -ne 0) { throw "Smoke test exited with $code" }
           $report = $json | ConvertFrom-Json
-          if ($report.home_status -ne 200 -or $report.backend_reaped -ne $true -or $report.workspace -ne $env:G1_WORKSPACE -or $report.runtime_root -ne $runtime -or $report.protocol_version -ne 'continuous_v2.1') {
+          if ($report.home_status -ne 200 -or $report.backend_reaped -ne $true -or $report.workspace -ne $env:GITHUB_WORKSPACE -or $report.runtime_root -ne $runtime -or $report.protocol_version -ne 'continuous_v2.1') {
             throw 'G1.2 bundled backend or runtime identity check failed'
           }
           $left = Get-Process -Id $report.backend_pid -ErrorAction SilentlyContinue
           if ($left -and $left.ProcessName -eq 'NegoBackend-v2') { throw 'Bundled backend is still running' }
+      - name: Smoke-test the default executable workspace after relocation
+        run: |
+          $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
+          Remove-Item Env:NEGO_WORKSPACE -ErrorAction SilentlyContinue
+          Remove-Item Env:NEGO_RUNTIME_ROOT -ErrorAction SilentlyContinue
+          $destination = Join-Path $env:GITHUB_WORKSPACE '.agent_tmp\relocated app'
+          New-Item -ItemType Directory -Path $destination -Force | Out-Null
+          Copy-Item -LiteralPath 'dist/NegoAgent-v2.0-ci/NegoAgent-v2.0-check.exe' -Destination $destination
+          $json = & (Join-Path $destination 'NegoAgent-v2.0-check.exe') --smoke-test | Out-String
+          if ($LASTEXITCODE) { throw "Relocated smoke test failed: $json" }
+          $report = $json | ConvertFrom-Json
+          if ($report.home_status -ne 200 -or $report.backend_reaped -ne $true -or $report.workspace -ne $destination -or $report.runtime_root -ne (Join-Path $destination 'data/runtime-g1.2')) {
+            throw 'Default executable workspace check failed'
+          }
       - uses: actions/upload-artifact@v7
         with:
           name: NegoAgent-G1.2-Windows-x64
-          path: 'D:\AAA大三上\新建文件夹\NegoAgent仿真系统\source-review\dist\NegoAgent-v2.0-ci'
+          path: dist/NegoAgent-v2.0-ci
           if-no-files-found: error
           compression-level: 0
 

@@ -10,7 +10,7 @@ from engine_v2 import advance
 from evaluation import initial_state, metrics
 from policies import agent_view
 from scenario import preset
-from tools.g11_research import matrix_plan, scenario_case, fake_decision
+from g11_fixtures import matrix_plan, scenario_case, fake_decision
 
 
 class ComparisonTests(unittest.TestCase):

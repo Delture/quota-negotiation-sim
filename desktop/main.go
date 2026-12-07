@@ -22,9 +22,6 @@ import (
 
 const title = "NegoAgent v2.0 · 可视化协商实验台"
 
-// This delivery is explicitly constrained to the workspace authorized for G1.
-const authorizedWorkspace = `D:\AAA大三上\新建文件夹\NegoAgent仿真系统`
-
 type runtimeInfo struct {
 	Workspace string `json:"workspace"`
 	Root      string `json:"runtime_root"`
@@ -44,74 +41,16 @@ type smokeReport struct {
 	InspectPort    int    `json:"inspect_port"`
 }
 
-// Resolve links in the deepest existing ancestor, including junctions.
-func resolvePath(value string) (string, error) {
-	abs, err := filepath.Abs(value)
-	if err != nil {
-		return "", err
-	}
-	current := abs
-	var tail []string
-	for {
-		resolved, err := filepath.EvalSymlinks(current)
-		if err == nil {
-			for i := len(tail) - 1; i >= 0; i-- {
-				resolved = filepath.Join(resolved, tail[i])
-			}
-			return filepath.Clean(resolved), nil
-		}
-		if !os.IsNotExist(err) {
-			return "", err
-		}
-		parent := filepath.Dir(current)
-		if parent == current {
-			return "", err
-		}
-		tail = append(tail, filepath.Base(current))
-		current = parent
-	}
-}
-
-func checkedPath(workspace, value string) (string, error) {
-	if !filepath.IsAbs(value) {
-		value = filepath.Join(workspace, value)
-	}
-	target, err := resolvePath(value)
-	if err != nil {
-		return "", err
-	}
-	rel, err := filepath.Rel(workspace, target)
-	if err != nil || rel == ".." || strings.HasPrefix(rel, ".."+string(filepath.Separator)) || filepath.IsAbs(rel) {
-		return "", fmt.Errorf("write_outside_workspace: %s", target)
-	}
-	return target, nil
-}
-
-func makeCheckedDir(workspace, value string) (string, error) {
-	path, err := checkedPath(workspace, value)
-	if err != nil {
-		return "", err
-	}
-	if err = os.MkdirAll(path, 0700); err != nil {
-		return "", err
-	}
-	return checkedPath(workspace, path)
-}
-
 func setupPaths(workspace, runtimeRoot string, inspectPort int, inspectAuto bool) (string, string, error) {
-	authorized, err := resolvePath(authorizedWorkspace)
+	root, err := resolveWorkspace(workspace)
 	if err != nil {
 		return "", "", err
 	}
-	root, err := resolvePath(workspace)
-	if err != nil {
-		return "", "", err
-	}
-	if !strings.EqualFold(root, authorized) {
-		return "", "", errors.New("此 G1 版本只允许在已授权工作区运行")
-	}
-	if _, err := os.Stat(root); err != nil {
-		return "", "", err
+	if runtimeRoot == "" {
+		runtimeRoot = os.Getenv("NEGO_RUNTIME_ROOT")
+		if runtimeRoot == "" {
+			runtimeRoot = filepath.Join("data", "runtime-g1.2")
+		}
 	}
 	dataRoot, err := makeCheckedDir(root, runtimeRoot)
 	if err != nil {
@@ -310,8 +249,8 @@ func main() {
 	inspectPort := flag.Int("inspect-port", 0, "仅本机 UI 验收用 CDP 端口；默认 0 禁用")
 	inspectAuto := flag.Bool("inspect-auto", false, "仅本机 UI 验收用系统分配 CDP 端口；默认关闭")
 	replayPath := flag.String("replay", "", "在同一受控桌面 WebView 中查看工作区内离线 HTML")
-	workspace := flag.String("workspace", authorizedWorkspace, "已授权工作区")
-	root := flag.String("runtime-root", "data/runtime-g1.2", "工作区内运行根目录")
+	workspace := flag.String("workspace", "", "工作区根目录；默认 NEGO_WORKSPACE 或程序所在目录")
+	root := flag.String("runtime-root", "", "工作区内运行根目录；默认 NEGO_RUNTIME_ROOT 或 data/runtime-g1.2")
 	flag.Parse()
 	report, err := run(*smoke, *port, *inspectPort, *inspectAuto, *workspace, *root, *replayPath)
 	if err != nil {
