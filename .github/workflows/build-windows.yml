@@ -1,6 +1,7 @@
-name: Build Windows desktop
+name: Validate and build NegoAgent G1.2
 
 on:
+  pull_request:
   push:
     branches: [main]
     tags: ['v*']
@@ -12,10 +13,15 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     env:
       PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      NEGO_ENABLE_LIVE_TESTS: '0'
       CGO_ENABLED: '0'
+    defaults:
+      run:
+        shell: pwsh
     steps:
       - uses: actions/checkout@v7
         with:
@@ -29,49 +35,78 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version-file: desktop/go.mod
-          cache-dependency-path: desktop/go.sum
-
-      - name: Install build and test dependencies
+          cache: false
+      - name: Configure workspace-local temporary files and caches
         run: |
-          python -m pip install pyinstaller
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          npm install --global --no-audit --no-fund @earendil-works/pi-coding-agent@1.7.0
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          npm prefix --global >> $env:GITHUB_PATH
-      - name: Run Python tests
-        run: python -m unittest discover -s tests -v
-      - name: Bundle Python, Node, pi and the seed database
-        run: python build_portable.py --for-mygo
-      - name: Build single GUI executable
-        working-directory: desktop
+          $temporary = Join-Path $env:GITHUB_WORKSPACE '.agent_tmp'
+          $cache = Join-Path $env:GITHUB_WORKSPACE '.agent_cache'
+          New-Item -ItemType Directory -Path $temporary,$cache -Force | Out-Null
+          "NEGO_WORKSPACE=$env:GITHUB_WORKSPACE" >> $env:GITHUB_ENV
+          "TEMP=$temporary" >> $env:GITHUB_ENV
+          "TMP=$temporary" >> $env:GITHUB_ENV
+          "PIP_CACHE_DIR=$cache\pip" >> $env:GITHUB_ENV
+          "PYINSTALLER_CONFIG_DIR=$cache\pyinstaller" >> $env:GITHUB_ENV
+          "npm_config_cache=$cache\npm" >> $env:GITHUB_ENV
+          "GOCACHE=$cache\go-build" >> $env:GITHUB_ENV
+          "GOMODCACHE=$cache\go-mod" >> $env:GITHUB_ENV
+          "GOTMPDIR=$temporary" >> $env:GITHUB_ENV
+          'GOENV=off' >> $env:GITHUB_ENV
+          'GOTELEMETRY=off' >> $env:GITHUB_ENV
+          'GOTOOLCHAIN=local' >> $env:GITHUB_ENV
+      - name: Run isolated offline Python regression
+        run: python -X utf8 -B -S tools/run_tests.py
+      - name: Check frontend contracts without browser or model requests
         run: |
-          go mod tidy
+          node tools/check_g12_frontend.js --output .agent_tmp/ci-frontend.json
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          git diff --exit-code -- go.mod go.sum
+          node tools/check_g12_connection_editor.js --output .agent_tmp/ci-connection-editor.json
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          go build -trimpath '-ldflags=-s -w -H=windowsgui' -o ../dist/QuotaNegotiation.exe .
+          node tools/check_g12_pagination.js --output .agent_tmp/ci-pagination.json
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          $exe = Get-Item ../dist/QuotaNegotiation.exe
-          "$($exe.Length) bytes | SHA-256 $((Get-FileHash $exe).Hash)" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
-      - name: Smoke-test with only Windows on PATH
+      - name: Install the build dependency
         run: |
-          $env:PATH = 'C:\Windows\System32;C:\Windows'
-          $json = & .\dist\QuotaNegotiation.exe --smoke-test | Out-String
+          python -m venv .agent_tmp/build-venv
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & .\.agent_tmp\build-venv\Scripts\python.exe -m pip install --disable-pip-version-check pyinstaller
+      - name: Build the G1.2 runtime and ordinary desktop
+        run: .\.agent_tmp\build-venv\Scripts\python.exe -X utf8 -B build_v2.py --tag ci
+      - name: Test the frozen desktop shell
+        run: |
+          $env:GOPROXY = 'off'
+          $env:GOSUMDB = 'off'
+          go -C build/v2-ci/shell test -mod=readonly ./...
+      - name: Smoke-test the bundled backend with only Windows on PATH
+        run: |
+          $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
+          $runtime = Join-Path $env:GITHUB_WORKSPACE 'data\ci-smoke'
+          $json = & .\dist\NegoAgent-v2.0-ci\NegoAgent-v2.0-check.exe --smoke-test --workspace $env:GITHUB_WORKSPACE --runtime-root $runtime | Out-String
           $code = $LASTEXITCODE
           Write-Output $json
           if ($code -ne 0) { throw "Smoke test exited with $code" }
-          $r = $json | ConvertFrom-Json
-          if ($r.pi_ready -ne $true -or $r.pi_source -ne 'bundled' -or $r.pi_version -ne '1.7.0' -or $r.home_status -ne 200) {
-            throw 'Bundled pi or home page check failed'
+          $report = $json | ConvertFrom-Json
+          if ($report.home_status -ne 200 -or $report.backend_reaped -ne $true -or $report.workspace -ne $env:GITHUB_WORKSPACE -or $report.runtime_root -ne $runtime -or $report.protocol_version -ne 'continuous_v2.1') {
+            throw 'G1.2 bundled backend or runtime identity check failed'
           }
-          $left = Get-Process -Name QuotaBackend,node -ErrorAction SilentlyContinue | Where-Object {
-            $_.Id -eq $r.backend_pid -or $_.Path -eq $r.node_path
+          $left = Get-Process -Id $report.backend_pid -ErrorAction SilentlyContinue
+          if ($left -and $left.ProcessName -eq 'NegoBackend-v2') { throw 'Bundled backend is still running' }
+      - name: Smoke-test the default executable workspace after relocation
+        run: |
+          $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
+          Remove-Item Env:NEGO_WORKSPACE -ErrorAction SilentlyContinue
+          Remove-Item Env:NEGO_RUNTIME_ROOT -ErrorAction SilentlyContinue
+          $destination = Join-Path $env:GITHUB_WORKSPACE '.agent_tmp\relocated app'
+          New-Item -ItemType Directory -Path $destination -Force | Out-Null
+          Copy-Item -LiteralPath 'dist/NegoAgent-v2.0-ci/NegoAgent-v2.0-check.exe' -Destination $destination
+          $json = & (Join-Path $destination 'NegoAgent-v2.0-check.exe') --smoke-test | Out-String
+          if ($LASTEXITCODE) { throw "Relocated smoke test failed: $json" }
+          $report = $json | ConvertFrom-Json
+          if ($report.home_status -ne 200 -or $report.backend_reaped -ne $true -or $report.workspace -ne $destination -or $report.runtime_root -ne (Join-Path $destination 'data/runtime-g1.2')) {
+            throw 'Default executable workspace check failed'
           }
-          if ($left) { throw "Bundled processes still running: $($left.Id)" }
       - uses: actions/upload-artifact@v7
         with:
-          name: QuotaNegotiation-Windows-x64
-          path: dist/QuotaNegotiation.exe
+          name: NegoAgent-G1.2-Windows-x64
+          path: dist/NegoAgent-v2.0-ci
           if-no-files-found: error
           compression-level: 0
 
@@ -84,17 +119,18 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: QuotaNegotiation-Windows-x64
+          name: NegoAgent-G1.2-Windows-x64
           path: dist
-      - name: Publish tagged executable
+      - name: Publish the tagged candidate
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag = $env:GITHUB_REF_NAME
           $repo = $env:GITHUB_REPOSITORY
+          Compress-Archive -Path dist/* -DestinationPath NegoAgent-G1.2-Windows-x64.zip
           gh release view $tag --repo $repo *> $null
           if ($LASTEXITCODE -eq 0) {
-            gh release upload $tag dist/QuotaNegotiation.exe --clobber --repo $repo
+            gh release upload $tag NegoAgent-G1.2-Windows-x64.zip --clobber --repo $repo
           } else {
-            gh release create $tag dist/QuotaNegotiation.exe --verify-tag --generate-notes --title $tag --repo $repo
+            gh release create $tag NegoAgent-G1.2-Windows-x64.zip --verify-tag --generate-notes --title $tag --repo $repo
           }

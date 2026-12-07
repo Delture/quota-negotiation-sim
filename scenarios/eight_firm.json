@@ -1,0 +1,19 @@
+{
+  "id": "synthetic_8", "name": "八家企业持续协商",
+  "schema_version": "2", "protocol_version": "continuous_v2", "model_version": "piecewise_v2",
+  "resource": {"id": "quota", "unit": "配额单位", "delivery_slot": "slot_1", "total_supply": 80, "public_pool": 0},
+  "money": {"unit": "模型积分", "precision": 2, "base_fee": "2", "max_comp_per_unit": "20"},
+  "utility_unit": "模型积分",
+  "agents": [
+    {"id": "A", "name": "生产企业 1", "d": 20, "m": 14, "a": "12", "b": "5", "h": "5", "B": "100", "initial_quota": 10, "policy": {"kind": "rule"}},
+    {"id": "B", "name": "弹性企业 2", "d": 20, "m": 6, "a": "6", "b": "2", "h": "0", "B": "60", "initial_quota": 10, "policy": {"kind": "rule"}},
+    {"id": "C", "name": "生产企业 3", "d": 20, "m": 14, "a": "12", "b": "5", "h": "5", "B": "100", "initial_quota": 10, "policy": {"kind": "rule"}},
+    {"id": "D", "name": "弹性企业 4", "d": 20, "m": 6, "a": "6", "b": "2", "h": "0", "B": "60", "initial_quota": 10, "policy": {"kind": "rule"}},
+    {"id": "E", "name": "生产企业 5", "d": 20, "m": 14, "a": "12", "b": "5", "h": "5", "B": "100", "initial_quota": 10, "policy": {"kind": "rule"}},
+    {"id": "F", "name": "弹性企业 6", "d": 20, "m": 6, "a": "6", "b": "2", "h": "0", "B": "60", "initial_quota": 10, "policy": {"kind": "rule"}},
+    {"id": "G", "name": "生产企业 7", "d": 20, "m": 14, "a": "12", "b": "5", "h": "5", "B": "100", "initial_quota": 10, "policy": {"kind": "rule"}},
+    {"id": "H", "name": "弹性企业 8", "d": 20, "m": 6, "a": "6", "b": "2", "h": "0", "B": "60", "initial_quota": 10, "policy": {"kind": "rule"}}
+  ],
+  "run": {"concurrency": 4, "offer_ttl": 1, "cycle_limit": null, "interval_ms": 200, "timeout_s": 10, "retries": 1},
+  "sources": [{"kind": "synthetic", "source_id": "two_type_v2", "description": "合成参数；模型积分不代表真实经营利润"}]
+}

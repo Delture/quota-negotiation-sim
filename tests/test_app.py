@@ -1,4 +1,5 @@
 import json
+import os
 import queue
 import socket
 import sys
@@ -81,6 +82,10 @@ class RuntimeTests(unittest.TestCase):
             browser.assert_not_called()
 
 
+@unittest.skipUnless(os.environ.get('NEGO_ENABLE_LIVE_TESTS') == '1' and
+                     os.environ.get('NEGO_LIVE_CALL_BUDGET') and
+                     os.environ.get('NEGO_LIVE_CREDENTIALS_CONFIRMED') == '1',
+                     '真实模型未启用；需显式开关、调用预算和凭据确认')
 class CustomPiIntegrationTests(unittest.TestCase):
     def test_five_real_custom_agents_one_round(self):
         if not resolve_pi_command()[0]:

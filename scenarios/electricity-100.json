@@ -1,0 +1,1765 @@
+{
+  "id": "electricity_demo_100",
+  "name": "100家单时段电量合成演示",
+  "schema_version": "2",
+  "protocol_version": "continuous_v2.1",
+  "model_version": "electricity_single_slot_v1",
+  "resource": {
+    "id": "electricity",
+    "unit": "kWh",
+    "delivery_slot": "2026-12-07T09:00:00+08:00/2026-12-07T10:00:00+08:00",
+    "total_supply": "1000.0",
+    "public_pool": "0.0",
+    "kind": "electricity_energy",
+    "quantity_quantum": "0.1",
+    "delivery_start": "2026-12-07T09:00:00+08:00",
+    "delivery_end": "2026-12-07T10:00:00+08:00",
+    "timezone": "Asia/Hong_Kong"
+  },
+  "money": {
+    "currency": "CNY",
+    "compensation_precision": 2,
+    "budget_basis": "net_bill",
+    "base_price_per_kwh": "0.60",
+    "max_compensation_per_kwh": "10.00"
+  },
+  "utility_unit": "CNY",
+  "agents": [
+    {
+      "id": "F001",
+      "name": "生产企业 1",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F002",
+      "name": "弹性企业 2",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F003",
+      "name": "生产企业 3",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F004",
+      "name": "弹性企业 4",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F005",
+      "name": "生产企业 5",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F006",
+      "name": "弹性企业 6",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F007",
+      "name": "生产企业 7",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F008",
+      "name": "弹性企业 8",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F009",
+      "name": "生产企业 9",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F010",
+      "name": "弹性企业 10",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F011",
+      "name": "生产企业 11",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F012",
+      "name": "弹性企业 12",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F013",
+      "name": "生产企业 13",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F014",
+      "name": "弹性企业 14",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F015",
+      "name": "生产企业 15",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F016",
+      "name": "弹性企业 16",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F017",
+      "name": "生产企业 17",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F018",
+      "name": "弹性企业 18",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F019",
+      "name": "生产企业 19",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F020",
+      "name": "弹性企业 20",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F021",
+      "name": "生产企业 21",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F022",
+      "name": "弹性企业 22",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F023",
+      "name": "生产企业 23",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F024",
+      "name": "弹性企业 24",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F025",
+      "name": "生产企业 25",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F026",
+      "name": "弹性企业 26",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F027",
+      "name": "生产企业 27",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F028",
+      "name": "弹性企业 28",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F029",
+      "name": "生产企业 29",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F030",
+      "name": "弹性企业 30",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F031",
+      "name": "生产企业 31",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F032",
+      "name": "弹性企业 32",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F033",
+      "name": "生产企业 33",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F034",
+      "name": "弹性企业 34",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F035",
+      "name": "生产企业 35",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F036",
+      "name": "弹性企业 36",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F037",
+      "name": "生产企业 37",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F038",
+      "name": "弹性企业 38",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F039",
+      "name": "生产企业 39",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F040",
+      "name": "弹性企业 40",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F041",
+      "name": "生产企业 41",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F042",
+      "name": "弹性企业 42",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F043",
+      "name": "生产企业 43",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F044",
+      "name": "弹性企业 44",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F045",
+      "name": "生产企业 45",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F046",
+      "name": "弹性企业 46",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F047",
+      "name": "生产企业 47",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F048",
+      "name": "弹性企业 48",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F049",
+      "name": "生产企业 49",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F050",
+      "name": "弹性企业 50",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F051",
+      "name": "生产企业 51",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F052",
+      "name": "弹性企业 52",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F053",
+      "name": "生产企业 53",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F054",
+      "name": "弹性企业 54",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F055",
+      "name": "生产企业 55",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F056",
+      "name": "弹性企业 56",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F057",
+      "name": "生产企业 57",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F058",
+      "name": "弹性企业 58",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F059",
+      "name": "生产企业 59",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F060",
+      "name": "弹性企业 60",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F061",
+      "name": "生产企业 61",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F062",
+      "name": "弹性企业 62",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F063",
+      "name": "生产企业 63",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F064",
+      "name": "弹性企业 64",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F065",
+      "name": "生产企业 65",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F066",
+      "name": "弹性企业 66",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F067",
+      "name": "生产企业 67",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F068",
+      "name": "弹性企业 68",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F069",
+      "name": "生产企业 69",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F070",
+      "name": "弹性企业 70",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F071",
+      "name": "生产企业 71",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F072",
+      "name": "弹性企业 72",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F073",
+      "name": "生产企业 73",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F074",
+      "name": "弹性企业 74",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F075",
+      "name": "生产企业 75",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F076",
+      "name": "弹性企业 76",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F077",
+      "name": "生产企业 77",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F078",
+      "name": "弹性企业 78",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F079",
+      "name": "生产企业 79",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F080",
+      "name": "弹性企业 80",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F081",
+      "name": "生产企业 81",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F082",
+      "name": "弹性企业 82",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F083",
+      "name": "生产企业 83",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F084",
+      "name": "弹性企业 84",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F085",
+      "name": "生产企业 85",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F086",
+      "name": "弹性企业 86",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F087",
+      "name": "生产企业 87",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F088",
+      "name": "弹性企业 88",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F089",
+      "name": "生产企业 89",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F090",
+      "name": "弹性企业 90",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F091",
+      "name": "生产企业 91",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F092",
+      "name": "弹性企业 92",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F093",
+      "name": "生产企业 93",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F094",
+      "name": "弹性企业 94",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F095",
+      "name": "生产企业 95",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F096",
+      "name": "弹性企业 96",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F097",
+      "name": "生产企业 97",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F098",
+      "name": "弹性企业 98",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F099",
+      "name": "生产企业 99",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "F100",
+      "name": "弹性企业 100",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    }
+  ],
+  "run": {
+    "concurrency": 4,
+    "offer_ttl": 1,
+    "cycle_limit": null,
+    "interval_ms": 200,
+    "timeout_s": 10,
+    "retries": 0,
+    "max_pending_per_agent": 64,
+    "max_chain_messages": 8,
+    "order_offset": 0
+  },
+  "sources": [],
+  "provenance": {
+    "source_kind": "synthetic",
+    "source_name": "人工假设功能验收数据",
+    "source_version": "electricity_demo_v1",
+    "economic_parameters_calibrated": false,
+    "field_sources": {
+      "resource": {
+        "status": "assumed",
+        "source": "1小时演示交付窗口和假设供给"
+      },
+      "agents.energy": {
+        "status": "assumed",
+        "source": "人工设定初始产权与需求"
+      },
+      "agents.economics": {
+        "status": "assumed",
+        "source": "人工设定价值、损失和预算，非真实利润"
+      },
+      "money": {
+        "status": "assumed",
+        "source": "人工设定电价与补偿上限"
+      }
+    }
+  }
+}

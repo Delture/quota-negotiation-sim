@@ -1,0 +1,16 @@
+{
+  "id": "cut_85", "name": "五家企业限供85",
+  "schema_version": "2", "protocol_version": "continuous_v2", "model_version": "piecewise_v2",
+  "resource": {"id": "quota", "unit": "配额单位", "delivery_slot": "slot_1", "total_supply": 85, "public_pool": 0},
+  "money": {"unit": "模型积分", "precision": 2, "base_fee": "2", "max_comp_per_unit": "20"},
+  "utility_unit": "模型积分",
+  "agents": [
+    {"id": "A", "name": "精密加工", "d": 34, "m": 24, "a": "12", "b": "5", "h": "5", "B": "110", "initial_quota": 17, "policy": {"kind": "rule"}},
+    {"id": "B", "name": "冷链仓储", "d": 30, "m": 23, "a": "10", "b": "3", "h": "6", "B": "96", "initial_quota": 17, "policy": {"kind": "rule"}},
+    {"id": "C", "name": "电子装配", "d": 32, "m": 19, "a": "9", "b": "6", "h": "2", "B": "90", "initial_quota": 17, "policy": {"kind": "rule"}},
+    {"id": "D", "name": "包装印刷", "d": 26, "m": 14, "a": "7", "b": "3", "h": "1", "B": "80", "initial_quota": 17, "policy": {"kind": "rule"}},
+    {"id": "E", "name": "物流充电", "d": 24, "m": 10, "a": "6", "b": "2", "h": "0", "B": "72", "initial_quota": 17, "policy": {"kind": "rule"}}
+  ],
+  "run": {"concurrency": 4, "offer_ttl": 1, "cycle_limit": null, "interval_ms": 200, "timeout_s": 10, "retries": 1},
+  "sources": [{"kind": "synthetic", "source_id": "v1_2474a5b_parameters", "description": "参数匹配旧版本限供场景；本文件采用持续协议，交易路径不等于旧五轮规则"}]
+}

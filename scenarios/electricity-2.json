@@ -1,0 +1,99 @@
+{
+  "id": "electricity_demo_2",
+  "name": "2家单时段电量合成演示",
+  "schema_version": "2",
+  "protocol_version": "continuous_v2.1",
+  "model_version": "electricity_single_slot_v1",
+  "resource": {
+    "id": "electricity",
+    "unit": "kWh",
+    "delivery_slot": "2026-12-07T09:00:00+08:00/2026-12-07T10:00:00+08:00",
+    "total_supply": "20.0",
+    "public_pool": "0.0",
+    "kind": "electricity_energy",
+    "quantity_quantum": "0.1",
+    "delivery_start": "2026-12-07T09:00:00+08:00",
+    "delivery_end": "2026-12-07T10:00:00+08:00",
+    "timezone": "Asia/Hong_Kong"
+  },
+  "money": {
+    "currency": "CNY",
+    "compensation_precision": 2,
+    "budget_basis": "net_bill",
+    "base_price_per_kwh": "0.60",
+    "max_compensation_per_kwh": "10.00"
+  },
+  "utility_unit": "CNY",
+  "agents": [
+    {
+      "id": "A",
+      "name": "生产企业 1",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "16.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "5.00",
+      "value_after_target_per_kwh": "1.50",
+      "shortfall_penalty_per_kwh": "2.00",
+      "budget_cny": "100.00"
+    },
+    {
+      "id": "B",
+      "name": "弹性企业 2",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "candidate_version": "own_candidates_v1"
+      },
+      "initial_energy": "10.0",
+      "hard_min_energy": "2.0",
+      "target_energy": "4.0",
+      "max_energy": "25.0",
+      "value_before_target_per_kwh": "2.00",
+      "value_after_target_per_kwh": "0.20",
+      "shortfall_penalty_per_kwh": "0.00",
+      "budget_cny": "100.00"
+    }
+  ],
+  "run": {
+    "concurrency": 4,
+    "offer_ttl": 1,
+    "cycle_limit": null,
+    "interval_ms": 200,
+    "timeout_s": 10,
+    "retries": 0,
+    "max_pending_per_agent": 64,
+    "max_chain_messages": 8,
+    "order_offset": 0
+  },
+  "sources": [],
+  "provenance": {
+    "source_kind": "synthetic",
+    "source_name": "人工假设功能验收数据",
+    "source_version": "electricity_demo_v1",
+    "economic_parameters_calibrated": false,
+    "field_sources": {
+      "resource": {
+        "status": "assumed",
+        "source": "1小时演示交付窗口和假设供给"
+      },
+      "agents.energy": {
+        "status": "assumed",
+        "source": "人工设定初始产权与需求"
+      },
+      "agents.economics": {
+        "status": "assumed",
+        "source": "人工设定价值、损失和预算，非真实利润"
+      },
+      "money": {
+        "status": "assumed",
+        "source": "人工设定电价与补偿上限"
+      }
+    }
+  }
+}

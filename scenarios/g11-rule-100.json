@@ -1,0 +1,2347 @@
+{
+  "id": "g11-rule-100",
+  "name": "G1.1 离线规则示例 · 100家企业",
+  "schema_version": "2",
+  "protocol_version": "continuous_v2.1",
+  "model_version": "piecewise_v2",
+  "resource": {
+    "id": "quota",
+    "unit": "配额单位",
+    "delivery_slot": "slot_1",
+    "total_supply": 1000,
+    "public_pool": 0
+  },
+  "money": {
+    "unit": "模型积分",
+    "precision": 2,
+    "base_fee": "2.00",
+    "max_comp_per_unit": "20.00"
+  },
+  "utility_unit": "模型积分",
+  "agents": [
+    {
+      "id": "F001",
+      "name": "生产企业 1",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F002",
+      "name": "弹性企业 2",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F003",
+      "name": "生产企业 3",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F004",
+      "name": "弹性企业 4",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F005",
+      "name": "生产企业 5",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F006",
+      "name": "弹性企业 6",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F007",
+      "name": "生产企业 7",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F008",
+      "name": "弹性企业 8",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F009",
+      "name": "生产企业 9",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F010",
+      "name": "弹性企业 10",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F011",
+      "name": "生产企业 11",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F012",
+      "name": "弹性企业 12",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F013",
+      "name": "生产企业 13",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F014",
+      "name": "弹性企业 14",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F015",
+      "name": "生产企业 15",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F016",
+      "name": "弹性企业 16",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F017",
+      "name": "生产企业 17",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F018",
+      "name": "弹性企业 18",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F019",
+      "name": "生产企业 19",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F020",
+      "name": "弹性企业 20",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F021",
+      "name": "生产企业 21",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F022",
+      "name": "弹性企业 22",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F023",
+      "name": "生产企业 23",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F024",
+      "name": "弹性企业 24",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F025",
+      "name": "生产企业 25",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F026",
+      "name": "弹性企业 26",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F027",
+      "name": "生产企业 27",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F028",
+      "name": "弹性企业 28",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F029",
+      "name": "生产企业 29",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F030",
+      "name": "弹性企业 30",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F031",
+      "name": "生产企业 31",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F032",
+      "name": "弹性企业 32",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F033",
+      "name": "生产企业 33",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F034",
+      "name": "弹性企业 34",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F035",
+      "name": "生产企业 35",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F036",
+      "name": "弹性企业 36",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F037",
+      "name": "生产企业 37",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F038",
+      "name": "弹性企业 38",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F039",
+      "name": "生产企业 39",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F040",
+      "name": "弹性企业 40",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F041",
+      "name": "生产企业 41",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F042",
+      "name": "弹性企业 42",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F043",
+      "name": "生产企业 43",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F044",
+      "name": "弹性企业 44",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F045",
+      "name": "生产企业 45",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F046",
+      "name": "弹性企业 46",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F047",
+      "name": "生产企业 47",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F048",
+      "name": "弹性企业 48",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F049",
+      "name": "生产企业 49",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F050",
+      "name": "弹性企业 50",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F051",
+      "name": "生产企业 51",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F052",
+      "name": "弹性企业 52",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F053",
+      "name": "生产企业 53",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F054",
+      "name": "弹性企业 54",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F055",
+      "name": "生产企业 55",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F056",
+      "name": "弹性企业 56",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F057",
+      "name": "生产企业 57",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F058",
+      "name": "弹性企业 58",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F059",
+      "name": "生产企业 59",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F060",
+      "name": "弹性企业 60",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F061",
+      "name": "生产企业 61",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F062",
+      "name": "弹性企业 62",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F063",
+      "name": "生产企业 63",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F064",
+      "name": "弹性企业 64",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F065",
+      "name": "生产企业 65",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F066",
+      "name": "弹性企业 66",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F067",
+      "name": "生产企业 67",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F068",
+      "name": "弹性企业 68",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F069",
+      "name": "生产企业 69",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F070",
+      "name": "弹性企业 70",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F071",
+      "name": "生产企业 71",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F072",
+      "name": "弹性企业 72",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F073",
+      "name": "生产企业 73",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F074",
+      "name": "弹性企业 74",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F075",
+      "name": "生产企业 75",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F076",
+      "name": "弹性企业 76",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F077",
+      "name": "生产企业 77",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F078",
+      "name": "弹性企业 78",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F079",
+      "name": "生产企业 79",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F080",
+      "name": "弹性企业 80",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F081",
+      "name": "生产企业 81",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F082",
+      "name": "弹性企业 82",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F083",
+      "name": "生产企业 83",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F084",
+      "name": "弹性企业 84",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F085",
+      "name": "生产企业 85",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F086",
+      "name": "弹性企业 86",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F087",
+      "name": "生产企业 87",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F088",
+      "name": "弹性企业 88",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F089",
+      "name": "生产企业 89",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F090",
+      "name": "弹性企业 90",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F091",
+      "name": "生产企业 91",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F092",
+      "name": "弹性企业 92",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F093",
+      "name": "生产企业 93",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F094",
+      "name": "弹性企业 94",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F095",
+      "name": "生产企业 95",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F096",
+      "name": "弹性企业 96",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F097",
+      "name": "生产企业 97",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F098",
+      "name": "弹性企业 98",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F099",
+      "name": "生产企业 99",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    },
+    {
+      "id": "F100",
+      "name": "弹性企业 100",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      }
+    }
+  ],
+  "run": {
+    "concurrency": 4,
+    "offer_ttl": 1,
+    "cycle_limit": 12,
+    "interval_ms": 200,
+    "timeout_s": 10,
+    "retries": 0,
+    "max_pending_per_agent": 64,
+    "max_chain_messages": 8,
+    "order_offset": 0
+  },
+  "sources": [
+    {
+      "kind": "synthetic",
+      "source_id": "two_type_v2",
+      "description": "合成实验参数，未校准为真实经营财务"
+    },
+    {
+      "kind": "synthetic",
+      "source_id": "g11-example-v1",
+      "description": "离线规则演示；参数未校准为真实经营数据。100家示例默认12周期；正式1000周期负载由独立工程验证执行。"
+    }
+  ],
+  "config_hash": "2869509fdf8471e6e66601edbb15227232c24806df554b6b873832c923f582ed"
+}

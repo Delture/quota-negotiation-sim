@@ -1,0 +1,3 @@
+id,name,initial_energy,hard_min_energy,target_energy,max_energy,budget_cny,value_before_target_per_kwh,value_after_target_per_kwh,shortfall_penalty_per_kwh,policy_kind,policy_json
+A,生产企业 1,10.0,2.0,16.0,25.0,100.00,5.00,1.50,2.00,rule_concession,"{""candidate_version"": ""own_candidates_v1"", ""kind"": ""rule_concession"", ""strategy_version"": ""rule_concession_v1""}"
+B,弹性企业 2,10.0,2.0,4.0,25.0,100.00,2.00,0.20,0.00,rule_concession,"{""candidate_version"": ""own_candidates_v1"", ""kind"": ""rule_concession"", ""strategy_version"": ""rule_concession_v1""}"

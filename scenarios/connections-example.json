@@ -1,0 +1,72 @@
+{
+  "example_version": "g11-connections-example-v1",
+  "notice": "仅供按界面字段填写；此文件不是场景文件，也不含凭据。真实服务均未启用、未调用。",
+  "examples": [
+    {
+      "label": "外部兼容服务模板",
+      "instructions": "替换有效HTTPS服务地址与模型ID；在界面补填凭据、额度并明确启用后，才可主动测试。",
+      "settings": {
+        "name": "外部兼容服务（待填写）",
+        "protocol": "openai_chat_completions",
+        "base_url": "https://model.example.invalid/v1",
+        "model": "replace-with-model-id",
+        "auth_mode": "api_key",
+        "max_calls": 20,
+        "timeout_s": 10,
+        "retries": 0,
+        "max_tokens": 1024,
+        "concurrency": 2,
+        "strict_unknown": true,
+        "fake_gateway": false,
+        "live_enabled": false,
+        "pricing": {}
+      }
+    },
+    {
+      "label": "本机真实无鉴权服务模板",
+      "instructions": "仅在用户已选择并运行此回环服务时使用；本软件不会下载或启动本地模型。仍须明确启用真实调用及请求额度。",
+      "settings": {
+        "name": "本机真实模型（待确认）",
+        "protocol": "openai_chat_completions",
+        "base_url": "http://127.0.0.1:8000/v1",
+        "model": "replace-with-local-model-id",
+        "auth_mode": "local_none",
+        "max_calls": 20,
+        "timeout_s": 30,
+        "retries": 0,
+        "max_tokens": 1024,
+        "concurrency": 1,
+        "strict_unknown": true,
+        "fake_gateway": false,
+        "live_enabled": false,
+        "pricing": {}
+      }
+    },
+    {
+      "label": "工程HTTP假网关模板",
+      "instructions": "只用于明确启动的工程夹具。8765是占位端口，替换为夹具实际报告的回环端口；不能把本机真实模型标为假网关。",
+      "settings": {
+        "name": "HTTP假网关（仅夹具）",
+        "protocol": "openai_chat_completions",
+        "base_url": "http://127.0.0.1:8765/v1",
+        "model": "fake-model",
+        "auth_mode": "api_key",
+        "max_calls": 100,
+        "timeout_s": 2,
+        "retries": 0,
+        "max_tokens": 1024,
+        "concurrency": 2,
+        "strict_unknown": false,
+        "fake_gateway": true,
+        "live_enabled": false,
+        "pricing": {
+          "input_per_million": "1.00",
+          "output_per_million": "2.00",
+          "currency": "TEST",
+          "version": "fixture-price-v1",
+          "source": "工程测试合成价格，不是供应商报价"
+        }
+      }
+    }
+  ]
+}

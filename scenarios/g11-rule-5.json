@@ -1,0 +1,167 @@
+{
+  "id": "g11-rule-5",
+  "name": "G1.1 离线规则示例 · 5家企业",
+  "schema_version": "2",
+  "protocol_version": "continuous_v2.1",
+  "model_version": "piecewise_v2",
+  "resource": {
+    "id": "quota",
+    "unit": "配额单位",
+    "delivery_slot": "slot_1",
+    "total_supply": 85,
+    "public_pool": 0
+  },
+  "money": {
+    "unit": "模型积分",
+    "precision": 2,
+    "base_fee": "2.00",
+    "max_comp_per_unit": "20.00"
+  },
+  "utility_unit": "模型积分",
+  "agents": [
+    {
+      "id": "A",
+      "name": "精密加工",
+      "d": 34,
+      "m": 24,
+      "initial_quota": 17,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "110.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      },
+      "style": "避免停线，优先补齐缺口"
+    },
+    {
+      "id": "B",
+      "name": "冷链仓储",
+      "d": 30,
+      "m": 23,
+      "initial_quota": 17,
+      "a": "10.00",
+      "b": "3.00",
+      "h": "6.00",
+      "B": "96.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      },
+      "style": "保守，控制补偿支出"
+    },
+    {
+      "id": "C",
+      "name": "电子装配",
+      "d": 32,
+      "m": 19,
+      "initial_quota": 17,
+      "a": "9.00",
+      "b": "6.00",
+      "h": "2.00",
+      "B": "90.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      },
+      "style": "均衡，争取额外产量"
+    },
+    {
+      "id": "D",
+      "name": "包装印刷",
+      "d": 26,
+      "m": 14,
+      "initial_quota": 17,
+      "a": "7.00",
+      "b": "3.00",
+      "h": "1.00",
+      "B": "80.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      },
+      "style": "可移峰，按报价出售余量"
+    },
+    {
+      "id": "E",
+      "name": "物流充电",
+      "d": 24,
+      "m": 10,
+      "initial_quota": 17,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "72.00",
+      "policy": {
+        "kind": "rule_concession",
+        "strategy_version": "rule_concession_v1",
+        "settings": {
+          "beta": "1",
+          "plan_length": 4,
+          "anchor_ratio": "0.25",
+          "max_partners": 4,
+          "max_candidates": 64
+        },
+        "candidate_version": "own_candidates_v1"
+      },
+      "style": "灵活调度，优先交换"
+    }
+  ],
+  "run": {
+    "concurrency": 4,
+    "offer_ttl": 1,
+    "cycle_limit": 12,
+    "interval_ms": 200,
+    "timeout_s": 10,
+    "retries": 0,
+    "max_pending_per_agent": 64,
+    "max_chain_messages": 8,
+    "order_offset": 0
+  },
+  "sources": [
+    {
+      "kind": "synthetic",
+      "source_id": "v1_2474a5b_parameters",
+      "description": "合成实验参数，未校准为真实经营财务"
+    },
+    {
+      "kind": "synthetic",
+      "source_id": "g11-example-v1",
+      "description": "离线规则演示；参数未校准为真实经营数据。100家示例默认12周期；正式1000周期负载由独立工程验证执行。"
+    }
+  ],
+  "config_hash": "4d32842791fcce1aa0537b55568d92412abf9e3bb7170cb3b01beed490241012"
+}
