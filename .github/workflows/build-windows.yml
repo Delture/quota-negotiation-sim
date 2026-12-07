@@ -1,6 +1,7 @@
-name: Build Windows desktop
+name: Validate and build NegoAgent G1.2
 
 on:
+  pull_request:
   push:
     branches: [main]
     tags: ['v*']
@@ -12,10 +13,16 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     env:
       PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      NEGO_ENABLE_LIVE_TESTS: '0'
       CGO_ENABLED: '0'
+      G1_WORKSPACE: 'D:\AAA大三上\新建文件夹\NegoAgent仿真系统'
+    defaults:
+      run:
+        shell: pwsh
     steps:
       - uses: actions/checkout@v7
         with:
@@ -26,52 +33,67 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22.x'
-      - uses: actions/setup-go@v7
-        with:
-          go-version-file: desktop/go.mod
-          cache-dependency-path: desktop/go.sum
-
-      - name: Install build and test dependencies
+      - name: Stage the explicitly authorized workspace
         run: |
-          python -m pip install pyinstaller
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          npm install --global --no-audit --no-fund @earendil-works/pi-coding-agent@1.7.0
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          npm prefix --global >> $env:GITHUB_PATH
-      - name: Run Python tests
-        run: python -m unittest discover -s tests -v
-      - name: Bundle Python, Node, pi and the seed database
-        run: python build_portable.py --for-mygo
-      - name: Build single GUI executable
-        working-directory: desktop
+          $source = Join-Path $env:G1_WORKSPACE 'source-review'
+          New-Item -ItemType Directory -Path $source -Force | Out-Null
+          Get-ChildItem -LiteralPath $env:GITHUB_WORKSPACE -Force | Copy-Item -Destination $source -Recurse -Force
+          $temporary = Join-Path $env:G1_WORKSPACE '.agent_tmp'
+          $cache = Join-Path $env:G1_WORKSPACE '.agent_cache'
+          New-Item -ItemType Directory -Path $temporary,$cache -Force | Out-Null
+          "TEMP=$temporary" >> $env:GITHUB_ENV
+          "TMP=$temporary" >> $env:GITHUB_ENV
+          "PIP_CACHE_DIR=$cache\pip" >> $env:GITHUB_ENV
+          "PYINSTALLER_CONFIG_DIR=$cache\pyinstaller" >> $env:GITHUB_ENV
+          "npm_config_cache=$cache\npm" >> $env:GITHUB_ENV
+      - name: Run isolated offline Python regression
+        working-directory: 'D:\AAA大三上\新建文件夹\NegoAgent仿真系统\source-review'
+        run: python -X utf8 -B -S tools/run_tests.py
+      - name: Check frontend contracts without browser or model requests
+        working-directory: 'D:\AAA大三上\新建文件夹\NegoAgent仿真系统\source-review'
         run: |
-          go mod tidy
+          node tools/check_g12_frontend.js --output ../.agent_tmp/ci-frontend.json
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          git diff --exit-code -- go.mod go.sum
+          node tools/check_g12_connection_editor.js --output ../.agent_tmp/ci-connection-editor.json
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          go build -trimpath '-ldflags=-s -w -H=windowsgui' -o ../dist/QuotaNegotiation.exe .
+          node tools/check_g12_pagination.js --output ../.agent_tmp/ci-pagination.json
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          $exe = Get-Item ../dist/QuotaNegotiation.exe
-          "$($exe.Length) bytes | SHA-256 $((Get-FileHash $exe).Hash)" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
-      - name: Smoke-test with only Windows on PATH
+      - name: Install the build dependency
+        run: python -m pip install --disable-pip-version-check pyinstaller
+      - name: Build the G1.2 runtime and ordinary desktop
+        working-directory: 'D:\AAA大三上\新建文件夹\NegoAgent仿真系统\source-review'
+        run: python -X utf8 -B build_v2.py --tag ci
+      - name: Test the frozen desktop shell
+        working-directory: 'D:\AAA大三上\新建文件夹\NegoAgent仿真系统\source-review'
+        run: |
+          $env:GOENV = 'off'
+          $env:GOTELEMETRY = 'off'
+          $env:GOTOOLCHAIN = 'local'
+          $env:GOPROXY = 'off'
+          $env:GOSUMDB = 'off'
+          $env:GOCACHE = Join-Path $env:G1_WORKSPACE '.agent_cache\go-build'
+          $env:GOMODCACHE = Join-Path $env:G1_WORKSPACE '.agent_cache\go-mod'
+          $env:GOTMPDIR = Join-Path $env:G1_WORKSPACE '.agent_tmp'
+          & (Join-Path $env:G1_WORKSPACE '.agent_cache\tools\go1.27.3\go\bin\go.exe') -C build/v2-ci/shell test -mod=readonly ./...
+      - name: Smoke-test the bundled backend with only Windows on PATH
+        working-directory: 'D:\AAA大三上\新建文件夹\NegoAgent仿真系统\source-review'
         run: |
           $env:PATH = 'C:\Windows\System32;C:\Windows'
-          $json = & .\dist\QuotaNegotiation.exe --smoke-test | Out-String
+          $runtime = Join-Path $env:G1_WORKSPACE 'data\ci-smoke'
+          $json = & .\dist\NegoAgent-v2.0-ci\NegoAgent-v2.0-check.exe --smoke-test --workspace $env:G1_WORKSPACE --runtime-root $runtime | Out-String
           $code = $LASTEXITCODE
           Write-Output $json
           if ($code -ne 0) { throw "Smoke test exited with $code" }
-          $r = $json | ConvertFrom-Json
-          if ($r.pi_ready -ne $true -or $r.pi_source -ne 'bundled' -or $r.pi_version -ne '1.7.0' -or $r.home_status -ne 200) {
-            throw 'Bundled pi or home page check failed'
+          $report = $json | ConvertFrom-Json
+          if ($report.home_status -ne 200 -or $report.backend_reaped -ne $true -or $report.workspace -ne $env:G1_WORKSPACE -or $report.runtime_root -ne $runtime -or $report.protocol_version -ne 'continuous_v2.1') {
+            throw 'G1.2 bundled backend or runtime identity check failed'
           }
-          $left = Get-Process -Name QuotaBackend,node -ErrorAction SilentlyContinue | Where-Object {
-            $_.Id -eq $r.backend_pid -or $_.Path -eq $r.node_path
-          }
-          if ($left) { throw "Bundled processes still running: $($left.Id)" }
+          $left = Get-Process -Id $report.backend_pid -ErrorAction SilentlyContinue
+          if ($left -and $left.ProcessName -eq 'NegoBackend-v2') { throw 'Bundled backend is still running' }
       - uses: actions/upload-artifact@v7
         with:
-          name: QuotaNegotiation-Windows-x64
-          path: dist/QuotaNegotiation.exe
+          name: NegoAgent-G1.2-Windows-x64
+          path: 'D:\AAA大三上\新建文件夹\NegoAgent仿真系统\source-review\dist\NegoAgent-v2.0-ci'
           if-no-files-found: error
           compression-level: 0
 
@@ -84,17 +106,18 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: QuotaNegotiation-Windows-x64
+          name: NegoAgent-G1.2-Windows-x64
           path: dist
-      - name: Publish tagged executable
+      - name: Publish the tagged candidate
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag = $env:GITHUB_REF_NAME
           $repo = $env:GITHUB_REPOSITORY
+          Compress-Archive -Path dist/* -DestinationPath NegoAgent-G1.2-Windows-x64.zip
           gh release view $tag --repo $repo *> $null
           if ($LASTEXITCODE -eq 0) {
-            gh release upload $tag dist/QuotaNegotiation.exe --clobber --repo $repo
+            gh release upload $tag NegoAgent-G1.2-Windows-x64.zip --clobber --repo $repo
           } else {
-            gh release create $tag dist/QuotaNegotiation.exe --verify-tag --generate-notes --title $tag --repo $repo
+            gh release create $tag NegoAgent-G1.2-Windows-x64.zip --verify-tag --generate-notes --title $tag --repo $repo
           }

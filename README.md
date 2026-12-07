@@ -1,4 +1,27 @@
-# 产业园用能配额谈判
+# NegoAgent G1.2 · 单时段电能配额协商实验台
+
+G1.2在保留旧版配额/积分语义的基础上，增加单时段kWh配额模型、版本化模型连接、连续协商、SQLite权威事件、同游标权限投影及离线回放。规则、混合和直接模型策略使用同一资源约束；接受意向经最新账本检查通过后才记为成交。
+
+请先阅读 [G1.2使用说明](docs/G1.2-使用说明.md)、[电量合同](docs/G1.2-电量合同.md)、[连接契约](docs/G1.2-连接契约.md)、[升级恢复](docs/G1.2-升级恢复.md)及[本次交付摘要](docs/G1.2-交付摘要.md)。JSON/CSV合成模板位于[scenarios](scenarios/)。完整本地验收原始文件位于交付工作区上层`规划/执行记录/G1.2/`，未随源码发布；摘要明确区分已执行结果、适用范围与已知限制。
+
+**当前交付有固定路径约束。** `runtime_paths.py`与Windows桌面壳仅授权工作区`D:\AAA大三上\新建文件夹\NegoAgent仿真系统`，源码仓库应位于其`source-review`子目录；其他目录会被拒绝，不能把本版本当作任意目录可直接启动的通用安装包。所有运行数据、临时文件和缓存留在该工作区，不会为了移植而自动放宽路径保护。Windows CI会在隔离runner中复现此目录。
+
+在该工作区的`source-review`目录运行离线验证：
+
+~~~powershell
+$env:PYTHONDONTWRITEBYTECODE = '1'
+$env:NEGO_ENABLE_LIVE_TESTS = '0'
+python -X utf8 -B -S tools/run_tests.py
+node tools/check_g12_frontend.js --output ../.agent_tmp/frontend-new.json
+node tools/check_g12_connection_editor.js --output ../.agent_tmp/editor-new.json
+node tools/check_g12_pagination.js --output ../.agent_tmp/pagination-new.json
+~~~
+
+检查报告路径应使用尚不存在的新文件。CLI入口为`python -B v2_cli.py --agents 2 --cycles 10`；Windows候选使用`python -B build_v2.py --tag <新构建名>`构建，产物为`dist/NegoAgent-v2.0-<构建名>/NegoAgent-v2.0.exe`，默认运行数据为`data/runtime-g1.2`。具体工具链和路径要求见[运行路径与构建](docs/runtime-paths.md)。规则与Mock不调用真实模型；模型连接保存公开配置不自动联网，凭据仅内存提供，真实调用需显式启用和预算。
+
+以下为保留的 legacy_v1 历史说明。它描述旧版固定五家五轮及旧路径，**不作为本工作区新版启动指令**；不要按默认路径运行旧EXE或打开默认浏览器。旧数据通过新版实验页只读兼容入口查看。
+
+## legacy_v1 历史说明
 
 五家企业各自掌握需求、预算和收益参数，在五轮内向其他企业报价、还价或接受交易。Python 控制器逐笔检查双方的配额、预算和收益，成交后更新账本。实验比较固定规则与五个独立模型会话的谈判结果，并用全信息整数优化求出园区福利上界。园区福利 W 是五家企业收益之和，单位为积分。
 

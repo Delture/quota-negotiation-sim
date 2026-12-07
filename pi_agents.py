@@ -394,7 +394,8 @@ class PiAgentPool:
         elif backend == "magpie":
             config = resource_path("pi_config/models.json").read_text(encoding="utf-8")
         # pi 还会写 auth.json、models-store.json，所以在临时目录使用项目配置。
-        self._profile = tempfile.TemporaryDirectory(prefix="market-pi-")
+        from runtime_paths import isolated_temp_dir
+        self._profile = tempfile.TemporaryDirectory(prefix="market-pi-", dir=isolated_temp_dir())
         env["PI_CODING_AGENT_DIR"] = self._profile.name
         if config is not None:
             (Path(self._profile.name) / "models.json").write_text(config, encoding="utf-8")

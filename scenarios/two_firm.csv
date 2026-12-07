@@ -1,0 +1,3 @@
+id,name,d,m,a,b,h,B,initial_quota,policy
+A,生产企业,20,14,12,5,5,100,10,rule
+B,可调度企业,20,6,6,2,0,60,10,rule

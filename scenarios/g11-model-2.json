@@ -1,0 +1,78 @@
+{
+  "id": "g11-model-2",
+  "name": "G1.1 纯模型配置示例 · 先选择模型连接",
+  "schema_version": "2",
+  "protocol_version": "continuous_v2.1",
+  "model_version": "piecewise_v2",
+  "resource": {
+    "id": "quota",
+    "unit": "配额单位",
+    "delivery_slot": "slot_1",
+    "total_supply": 20,
+    "public_pool": 0
+  },
+  "money": {
+    "unit": "模型积分",
+    "precision": 2,
+    "base_fee": "2.00",
+    "max_comp_per_unit": "20.00"
+  },
+  "utility_unit": "模型积分",
+  "agents": [
+    {
+      "id": "A",
+      "name": "生产企业 1",
+      "d": 20,
+      "m": 14,
+      "initial_quota": 10,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "100.00",
+      "policy": {
+        "kind": "model",
+        "strategy_version": "model_direct_v1"
+      }
+    },
+    {
+      "id": "B",
+      "name": "弹性企业 2",
+      "d": 20,
+      "m": 6,
+      "initial_quota": 10,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "60.00",
+      "policy": {
+        "kind": "model",
+        "strategy_version": "model_direct_v1"
+      }
+    }
+  ],
+  "run": {
+    "concurrency": 2,
+    "offer_ttl": 1,
+    "cycle_limit": 8,
+    "interval_ms": 200,
+    "timeout_s": 10,
+    "retries": 0,
+    "max_pending_per_agent": 64,
+    "max_chain_messages": 8,
+    "order_offset": 0,
+    "max_calls": 32
+  },
+  "sources": [
+    {
+      "kind": "synthetic",
+      "source_id": "two_type_v2",
+      "description": "合成实验参数，未校准为真实经营财务"
+    },
+    {
+      "kind": "synthetic",
+      "source_id": "g11-model-example-v1",
+      "description": "仅配置模板，未绑定模型服务。导入后须在界面选择已保存并明确启用的连接；不会转成规则运行。"
+    }
+  ],
+  "config_hash": "4b746054c5f9f8693ec4e4cda70263e8de7255dec6bbf7276e234379bbf1762d"
+}

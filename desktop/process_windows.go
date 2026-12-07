@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"strconv"
+	"strings"
 	"time"
 	"unsafe"
 
@@ -17,12 +18,12 @@ type backendProcess struct {
 	pid     uint32
 }
 
-func startBackend(dir, database, portFile string, port int) (*backendProcess, error) {
+func startBackend(dir, workspace, root, portFile, tokenFile, replayPath string, port int) (*backendProcess, error) {
 	job, err := windows.CreateJobObject(nil, nil)
 	if err != nil {
 		return nil, err
 	}
-	proc, err := launchInJob(job, dir, database, portFile, port)
+	proc, err := launchInJob(job, dir, workspace, root, portFile, tokenFile, replayPath, port)
 	if err != nil {
 		windows.CloseHandle(job)
 		return nil, err
@@ -31,7 +32,7 @@ func startBackend(dir, database, portFile string, port int) (*backendProcess, er
 	return &backendProcess{job: job, process: proc.Process, pid: proc.ProcessId}, nil
 }
 
-func launchInJob(job windows.Handle, dir, database, portFile string, port int) (windows.ProcessInformation, error) {
+func launchInJob(job windows.Handle, dir, workspace, root, portFile, tokenFile, replayPath string, port int) (windows.ProcessInformation, error) {
 	var proc windows.ProcessInformation
 	var limits windows.JOBOBJECT_EXTENDED_LIMIT_INFORMATION
 	limits.BasicLimitInformation.LimitFlags = windows.JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
@@ -53,9 +54,12 @@ func launchInJob(job windows.Handle, dir, database, portFile string, port int) (
 	var startup windows.StartupInfoEx
 	startup.Cb = uint32(unsafe.Sizeof(startup))
 	startup.ProcThreadAttributeList = attrs.List()
-	exe := filepath.Join(dir, "QuotaBackend.exe")
-	args := []string{exe, "--no-browser", "--host", "127.0.0.1", "--port", strconv.Itoa(port),
-		"--db", database, "--port-file", portFile}
+	exe := filepath.Join(dir, "NegoBackend-v2.exe")
+	args := []string{exe, "--no-browser", "--port", strconv.Itoa(port), "--workspace", workspace,
+		"--runtime-root", root, "--port-file", portFile, "--token-file", tokenFile}
+	if replayPath != "" {
+		args = append(args, "--replay", replayPath)
+	}
 	command, err := windows.UTF16PtrFromString(windows.ComposeCommandLine(args))
 	if err != nil {
 		return proc, err
@@ -71,7 +75,7 @@ func (p *backendProcess) port(file string) (int, error) {
 	for deadline := time.Now().Add(time.Minute); time.Now().Before(deadline); {
 		b, err := os.ReadFile(file)
 		if err == nil {
-			port, err := strconv.Atoi(string(b))
+			port, err := strconv.Atoi(strings.TrimSpace(string(b)))
 			if err != nil || port < 1 || port > 65535 {
 				return 0, fmt.Errorf("后端回报了无效端口 %q", b)
 			}
@@ -96,7 +100,7 @@ func (p *backendProcess) port(file string) (int, error) {
 func (p *backendProcess) stop(portFile string) error {
 	defer windows.CloseHandle(p.process)
 	if os.Remove(portFile) == nil {
-		// 先让 Python 完成 SQLite 事务、取消 pi 会话。
+		// The backend watches this lease file and completes/rolls back its transaction.
 		windows.WaitForSingleObject(p.process, 5000)
 	}
 	if err := windows.CloseHandle(p.job); err != nil {

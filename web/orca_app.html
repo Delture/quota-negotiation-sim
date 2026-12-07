@@ -564,12 +564,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const jobKey = "quota.orca.activeJob.v1";
   const settings = (preview ? {} : storageRead("localStorage", settingsKey)) || {};
   settings.profiles ||= {};
+  // Old profiles are read once into session memory. Persist only non-secret preferences.
+  function publicPreferences() {
+    const clean = JSON.parse(JSON.stringify(settings));
+    for (const profile of Object.values(clean.profiles || {})) {
+      delete profile.api_key; delete profile.headers; delete profile.extra_headers;
+    }
+    return clean;
+  }
+  storageWrite("localStorage", settingsKey, publicPreferences());
   function savePreferences() {
     settings.mode = $("mode").value;
     settings.scenario = $("scenario").value;
     settings.hide_reason = $("hide-reason").checked;
     settings.run_index = $("run-index").value;
-    storageWrite("localStorage", settingsKey, settings);
+    storageWrite("localStorage", settingsKey, publicPreferences());
   }
   function saveProfile() {
     const preset = $("preset").value;

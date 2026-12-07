@@ -132,6 +132,10 @@ class OfflineAgentTests(unittest.TestCase):
                     pool.close()
 
 
+@unittest.skipUnless(os.environ.get('NEGO_ENABLE_LIVE_TESTS') == '1' and
+                     os.environ.get('NEGO_LIVE_CALL_BUDGET') and
+                     os.environ.get('NEGO_LIVE_CREDENTIALS_CONFIRMED') == '1',
+                     '真实模型未启用；需显式开关、调用预算和凭据确认')
 class MagpieIntegrationTests(unittest.TestCase):
     def test_five_live_agents_two_rounds(self):
         if not (shutil.which("pi.cmd") or shutil.which("pi")):

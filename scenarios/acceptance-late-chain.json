@@ -1,0 +1,168 @@
+{
+  "id": "late-chain",
+  "name": "late-chain",
+  "schema_version": "2",
+  "protocol_version": "continuous_v2",
+  "model_version": "piecewise_v2",
+  "resource": {
+    "id": "quota",
+    "unit": "配额单位",
+    "delivery_slot": "slot_1",
+    "total_supply": 100,
+    "public_pool": 0
+  },
+  "money": {
+    "unit": "模型积分",
+    "precision": 2,
+    "base_fee": "2.00",
+    "max_comp_per_unit": "20.00"
+  },
+  "utility_unit": "模型积分",
+  "agents": [
+    {
+      "id": "A",
+      "name": "精密加工",
+      "d": 34,
+      "m": 24,
+      "initial_quota": 20,
+      "a": "12.00",
+      "b": "5.00",
+      "h": "5.00",
+      "B": "110.00",
+      "policy": {
+        "kind": "scripted",
+        "actions": {
+          "2": {
+            "action": "counter",
+            "offer_from": "E",
+            "direction": "buy",
+            "qty": 1,
+            "comp": "0.5",
+            "reason": "提出反报价"
+          },
+          "8": {
+            "action": "accept",
+            "offer_from": "E",
+            "reason": "固定验收接受意向，仍须完整复核"
+          }
+        }
+      },
+      "style": "避免停线，优先补齐缺口"
+    },
+    {
+      "id": "B",
+      "name": "冷链仓储",
+      "d": 30,
+      "m": 23,
+      "initial_quota": 20,
+      "a": "10.00",
+      "b": "3.00",
+      "h": "6.00",
+      "B": "96.00",
+      "policy": {
+        "kind": "scripted",
+        "actions": {}
+      },
+      "style": "保守，控制补偿支出"
+    },
+    {
+      "id": "C",
+      "name": "电子装配",
+      "d": 32,
+      "m": 19,
+      "initial_quota": 20,
+      "a": "9.00",
+      "b": "6.00",
+      "h": "2.00",
+      "B": "90.00",
+      "policy": {
+        "kind": "scripted",
+        "actions": {}
+      },
+      "style": "均衡，争取额外产量"
+    },
+    {
+      "id": "D",
+      "name": "包装印刷",
+      "d": 26,
+      "m": 14,
+      "initial_quota": 20,
+      "a": "7.00",
+      "b": "3.00",
+      "h": "1.00",
+      "B": "80.00",
+      "policy": {
+        "kind": "scripted",
+        "actions": {}
+      },
+      "style": "可移峰，按报价出售余量"
+    },
+    {
+      "id": "E",
+      "name": "物流充电",
+      "d": 24,
+      "m": 10,
+      "initial_quota": 20,
+      "a": "6.00",
+      "b": "2.00",
+      "h": "0.00",
+      "B": "72.00",
+      "policy": {
+        "kind": "scripted",
+        "actions": {
+          "1": {
+            "action": "offer",
+            "to_id": "A",
+            "direction": "sell",
+            "qty": 1,
+            "comp": "2",
+            "reason": "固定验收条款，待协议独立裁决"
+          },
+          "3": {
+            "action": "reject",
+            "offer_from": "A",
+            "reason": "主动拒绝修订条款"
+          },
+          "4": {
+            "action": "offer",
+            "to_id": "A",
+            "direction": "sell",
+            "qty": 1,
+            "comp": "1",
+            "reason": "固定验收条款，待协议独立裁决"
+          },
+          "7": {
+            "action": "offer",
+            "to_id": "A",
+            "direction": "sell",
+            "qty": 1,
+            "comp": "0.5",
+            "reason": "固定验收条款，待协议独立裁决"
+          }
+        }
+      },
+      "style": "灵活调度，优先交换"
+    }
+  ],
+  "run": {
+    "concurrency": 4,
+    "offer_ttl": 1,
+    "cycle_limit": 11,
+    "interval_ms": 150,
+    "timeout_s": 10,
+    "retries": 1
+  },
+  "sources": [
+    {
+      "kind": "synthetic",
+      "source_id": "v1_2474a5b_parameters",
+      "description": "合成实验参数，未校准为真实经营财务"
+    },
+    {
+      "kind": "acceptance_fixture",
+      "guide": "v1.2 section 8.3",
+      "description": "明确的固定策略输入；由真实协议裁决并提交，不是伪造指标"
+    }
+  ],
+  "config_hash": "f714275693ce046c65f78c9198f4ad412e8ca5d162dd7cf2e4633bcf698c5423"
+}
