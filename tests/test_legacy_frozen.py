@@ -2,9 +2,9 @@ import json
 from pathlib import Path
 import unittest
 
-from baselines import RuleAgentPool, get_round_orders
-from config import SCENARIOS, ENTERPRISES
-from market import MarketEnv
+from legacy.baselines import RuleAgentPool, get_round_orders
+from legacy.config import SCENARIOS, ENTERPRISES
+from legacy.market import MarketEnv
 
 
 def traces():

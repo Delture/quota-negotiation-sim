@@ -8,7 +8,7 @@ import tempfile
 def default_workspace():
     if getattr(sys, 'frozen', False):
         return Path(sys.executable).resolve().parent
-    return Path(__file__).resolve().parent
+    return Path(__file__).resolve().parent.parent
 
 
 @dataclass(frozen=True)

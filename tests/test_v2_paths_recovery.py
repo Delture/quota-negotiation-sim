@@ -13,11 +13,11 @@ import unittest
 from uuid import uuid4
 from unittest.mock import patch
 
-from engine_v2 import advance
-from runtime_paths import RuntimePaths, default_workspace, isolated_temp_dir
-from scenario import preset
-from session import SessionService
-from storage_v2 import Store
+from nego_v2.engine_v2 import advance
+from nego_v2.runtime_paths import RuntimePaths, default_workspace, isolated_temp_dir
+from nego_v2.scenario import preset
+from nego_v2.session import SessionService
+from nego_v2.storage_v2 import Store
 from tools.restore_backup import restore
 
 

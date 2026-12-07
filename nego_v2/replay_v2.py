@@ -4,15 +4,15 @@ import io
 import json
 from pathlib import Path
 import sys
-import projections
-from comparison import welfare_reference
-from references import remaining_opportunities
-from model_gateway import summarize_costs
-from storage_v2 import dumps
+from nego_v2 import projections
+from nego_v2.comparison import welfare_reference
+from nego_v2.references import remaining_opportunities
+from nego_v2.model_gateway import summarize_costs
+from nego_v2.storage_v2 import dumps
 
 
 def assets():
-    root=Path(sys.executable).parent if getattr(sys,'frozen',False) else Path(__file__).parent
+    root=Path(sys.executable).parent if getattr(sys,'frozen',False) else Path(__file__).resolve().parent.parent
     return root/'web'
 
 
@@ -76,7 +76,7 @@ def collect(store,sid,principal,until_seq=None):
         # Keep original authorized capsules for independent reproduction; do not
         # eagerly rebuild every candidate set in a 100-firm history export.
         result['decision_evidence_mode']='original_capsules_and_audits; trusted_rebuild_requires_matching_backend'
-        from workbench import overview
+        from nego_v2.workbench import overview
         result['overviews']=[overview(store,sid,principal,end)]
         return result
 

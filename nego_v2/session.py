@@ -8,15 +8,15 @@ import threading
 import time
 from uuid import uuid4
 
-from engine_v2 import advance
-from evaluation import metrics
-from model_gateway import Gateway, GatewayError
-from policies import agent_view, rule_action, parse_action, SYSTEM_PROMPT
-from scenario import normalize
-from storage_v2 import Conflict, digest, dumps, now
-from connections import ConnectionRegistry
-from concession import candidates, rule_decide, hybrid_decide, hybrid_context, HYBRID_SYSTEM_PROMPT
-import projections
+from nego_v2.engine_v2 import advance
+from nego_v2.evaluation import metrics
+from nego_v2.model_gateway import Gateway, GatewayError
+from nego_v2.policies import agent_view, rule_action, parse_action, SYSTEM_PROMPT
+from nego_v2.scenario import normalize
+from nego_v2.storage_v2 import Conflict, digest, dumps, now
+from nego_v2.connections import ConnectionRegistry
+from nego_v2.concession import candidates, rule_decide, hybrid_decide, hybrid_context, HYBRID_SYSTEM_PROMPT
+from nego_v2 import projections
 
 
 class SessionService:
@@ -116,7 +116,7 @@ class SessionService:
         view=agent_view(config,state,aid)
         memory=deepcopy(state.get('policy_state',{}).get('agents',{}).get(aid,{}))
         strategy_settings={**policy.get('settings',{}),**({'beta':policy['beta']} if 'beta' in policy else {})}
-        from decision_evidence import capsule
+        from nego_v2.decision_evidence import capsule
         decision_capsule=capsule(view,memory,strategy_settings)
         next_memory=memory
         audit=None
@@ -324,7 +324,7 @@ class SessionService:
                 self.solver_pool.submit(self._solve,config,key)
             return deepcopy(self.solvers[key])
 
-    from electricity import precise_decimal
+    from nego_v2.electricity import precise_decimal
 
     @precise_decimal
     def _solve(self,config,key):
@@ -341,7 +341,7 @@ class SessionService:
                     blocks.append((-(Decimal(a['a'])+Decimal(a['h'])-base),aid,0,a['m']))
                 if a['d']>a['m']:
                     blocks.append((-(Decimal(a['b'])-base),aid,1,a['d']-a['m']))
-            from electricity import supply_ticks, active as is_energy, energy
+            from nego_v2.electricity import supply_ticks, active as is_energy, energy
             supply=supply_ticks(config)
             for negative,aid,segment,capacity in sorted(blocks):
                 if supply<=0 or negative>0:

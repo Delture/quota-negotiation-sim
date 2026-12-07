@@ -19,14 +19,14 @@ from time import perf_counter
 from urllib.parse import urlsplit
 from uuid import uuid4
 
-import db
-import export_replay
-from baselines import RuleAgentPool, compute_period_metrics, get_round_orders, solve_full_info_optimum
-from config import MAX_ROUNDS, SCENARIOS
-from market import MarketEnv
-from pi_agents import (MODELS, MockAgentPool, PiAgentPool, application_root, get_runtime_info,
+from legacy import db
+from legacy import export_replay
+from legacy.baselines import RuleAgentPool, compute_period_metrics, get_round_orders, solve_full_info_optimum
+from legacy.config import MAX_ROUNDS, SCENARIOS
+from legacy.market import MarketEnv
+from legacy.pi_agents import (MODELS, MockAgentPool, PiAgentPool, application_root, get_runtime_info,
                        redact_credentials, resource_path, validate_custom_settings)
-from run_experiment import TOKEN_FIELDS, make_plan, period_names
+from legacy.run_experiment import TOKEN_FIELDS, make_plan, period_names
 
 
 PRESETS = [

@@ -2,10 +2,10 @@
 
 from copy import deepcopy
 
-from evaluation import D, assert_invariants, evaluate_trade, metrics, number
-from scenario import decimal_text
-from policies import agent_view, own_effect
-from electricity import active as is_energy, action_ticks, term_units, precise_decimal
+from nego_v2.evaluation import D, assert_invariants, evaluate_trade, metrics, number
+from nego_v2.scenario import decimal_text
+from nego_v2.policies import agent_view, own_effect
+from nego_v2.electricity import active as is_energy, action_ticks, term_units, precise_decimal
 
 
 @precise_decimal

@@ -5,7 +5,7 @@ import json
 import unittest
 from uuid import uuid4
 import test_v2_http
-from scenario import preset,normalize,ValidationError
+from nego_v2.scenario import preset,normalize,ValidationError
 
 
 class ContractEdgeTests(unittest.TestCase):

@@ -6,9 +6,9 @@ import sqlite3
 import tempfile
 import unittest
 
-from runtime_paths import RuntimePaths
-from scenario import normalize, preset
-from storage_v2 import Store
+from nego_v2.runtime_paths import RuntimePaths
+from nego_v2.scenario import normalize, preset
+from nego_v2.storage_v2 import Store
 
 
 REBIND_QUERY = "SELECT data FROM v2_events WHERE session_id=? AND type='connection_rebound' AND seq<=? ORDER BY seq"

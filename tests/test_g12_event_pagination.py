@@ -6,9 +6,9 @@ import tempfile
 import unittest
 from urllib.parse import urlencode
 
-from runtime_paths import RuntimePaths
-from scenario import normalize, preset
-from storage_v2 import Store
+from nego_v2.runtime_paths import RuntimePaths
+from nego_v2.scenario import normalize, preset
+from nego_v2.storage_v2 import Store
 import test_v2_http
 
 

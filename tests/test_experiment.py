@@ -9,11 +9,11 @@ from pathlib import Path
 from statistics import median
 from unittest.mock import patch
 
-import db
-from baselines import get_round_orders, solve_full_info_optimum
-from config import SCENARIOS
-from pi_agents import MockAgentPool
-from run_experiment import main, summarize
+from legacy import db
+from legacy.baselines import get_round_orders, solve_full_info_optimum
+from legacy.config import SCENARIOS
+from legacy.pi_agents import MockAgentPool
+from legacy.run_experiment import main, summarize
 
 
 class ExperimentTests(unittest.TestCase):
@@ -71,7 +71,7 @@ class ExperimentTests(unittest.TestCase):
                          total_tokens=29)
             return actions, stats
 
-        with patch("run_experiment.PiAgentPool", return_value=pool) as factory, \
+        with patch("legacy.run_experiment.PiAgentPool", return_value=pool) as factory, \
                 patch.object(pool, "decide_round", side_effect=counted), \
                 patch.object(pool, "reset_period") as reset, patch.object(pool, "close") as close:
             page = self.run_cli("--mode", "pi", "--backend", "deepseek", "--run-index", "4", "--hide-reason")
@@ -96,7 +96,7 @@ class ExperimentTests(unittest.TestCase):
                 self.assertEqual([a["agent_id"] for a in sorted(actions, key=lambda a: a["order_idx"])], order)
 
     def test_batch_pairs_indices_solves_each_bound_once_and_exports_medians(self):
-        with patch("run_experiment.solve_full_info_optimum", wraps=solve_full_info_optimum) as solve:
+        with patch("legacy.run_experiment.solve_full_info_optimum", wraps=solve_full_info_optimum) as solve:
             page = self.run_cli("--batch", "--offline", "--runs-per-scenario", "2")
         self.assertEqual(solve.call_count, 3)
         report = json.loads((self.html.parent / "batch_summary.json").read_text(encoding="utf-8"))

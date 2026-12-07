@@ -2,8 +2,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from db import create_run, load_run_for_replay, save_period_snapshot, save_round
-from market import MarketEnv
+from legacy.db import create_run, load_run_for_replay, save_period_snapshot, save_round
+from legacy.market import MarketEnv
 
 
 ORDER = list("ABCDE")

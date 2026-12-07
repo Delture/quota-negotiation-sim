@@ -5,8 +5,8 @@ state, finite search coverage, money grid, objective and its interpretation.
 """
 from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, localcontext
 
-from evaluation import agent_metrics, evaluate_trade, metrics, number
-from electricity import term_units, precise_decimal
+from nego_v2.evaluation import agent_metrics, evaluate_trade, metrics, number
+from nego_v2.electricity import term_units, precise_decimal
 
 
 REFERENCE_VERSION = 'bilateral_discrete_nash_v1'

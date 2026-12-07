@@ -6,9 +6,9 @@ import json
 import unittest
 from unittest.mock import patch
 
-import decision_evidence
-import electricity
-from scenario import preset
+from nego_v2 import decision_evidence
+from nego_v2 import electricity
+from nego_v2.scenario import preset
 import test_v2_http
 
 
@@ -43,7 +43,7 @@ class G12Integration(unittest.TestCase):
         self.assertTrue(all(e['event_seq']<=end for e in export['series']))
         self.assertEqual(export['session']['state'],self.ok(f'/api/v2/sessions/{sid}?at_seq={end}')['state'])
         self.assertEqual(export['metrics_version'],'electricity_metrics_v1')
-        import replay_v2
+        from nego_v2 import replay_v2
         data,_=replay_v2.render(export,'csv')
         rows=list(csv.DictReader(io.StringIO(data.decode('utf-8-sig'))))
         self.assertTrue(rows and all(r['quantity_quantum']=='0.1' for r in rows))
@@ -128,7 +128,7 @@ class G12Integration(unittest.TestCase):
         event=next(e for e in events if e['type']=='superseded')
         snap=self.ok(f'/api/v2/sessions/{sid}?at_seq={event["seq"]}')
         self.assertNotIn(event['offer_id'],snap['state']['offers'])
-        from comparison import summary
+        from nego_v2.comparison import summary
         exported=self.ok(f'/api/v2/sessions/{sid}/export?format=json')
         result=summary(exported,include_opportunities=False)
         self.assertEqual(result['final_shortage'],final['metrics']['summary']['shortage_kwh'])
@@ -150,7 +150,7 @@ class G12Integration(unittest.TestCase):
         self.assertEqual(decision_evidence.rebuild(altered,{'role':'observer'})['reason'],'selected_action_mismatch')
 
     def test_nonfinite_supply_is_a_structured_intake_diagnostic(self):
-        import intake
+        from nego_v2 import intake
         for value in ('NaN','Infinity','-Infinity'):
             with self.subTest(value=value):
                 config=preset('electricity',2)

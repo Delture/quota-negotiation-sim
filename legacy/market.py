@@ -2,8 +2,8 @@
 
 from copy import deepcopy
 
-from config import BASE_FEE, ENTERPRISES, MAX_COMP_PER_UNIT, MAX_ROUNDS, SCENARIOS
-from config import calc_bill, calc_utility
+from legacy.config import BASE_FEE, ENTERPRISES, MAX_COMP_PER_UNIT, MAX_ROUNDS, SCENARIOS
+from legacy.config import calc_bill, calc_utility
 
 
 def _balance(ent, quota, net_transfer):

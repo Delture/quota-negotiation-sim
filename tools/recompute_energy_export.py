@@ -292,7 +292,7 @@ def main(argv=None):
     paths = None
     if args.report:
         sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-        from runtime_paths import RuntimePaths
+        from nego_v2.runtime_paths import RuntimePaths
         paths = RuntimePaths.create().activate()
         target = paths.checked(args.report)
         if target.exists():

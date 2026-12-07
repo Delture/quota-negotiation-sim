@@ -1,9 +1,9 @@
 """Policies consume the same authorized frozen view; no opponent private parameters."""
 from copy import deepcopy
 from decimal import Decimal
-from evaluation import agent_metrics, number
-from model_gateway import parse_json
-from electricity import active as is_energy, precise_decimal
+from nego_v2.evaluation import agent_metrics, number
+from nego_v2.model_gateway import parse_json
+from nego_v2.electricity import active as is_energy, precise_decimal
 
 
 def agent_view(config,state,aid):

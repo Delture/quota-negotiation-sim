@@ -4,10 +4,10 @@ from decimal import Decimal
 import json
 import unittest
 
-from engine_v2 import advance
-from evaluation import assert_invariants, initial_state
-from runtime_paths import RuntimePaths
-from scenario import normalize, preset
+from nego_v2.engine_v2 import advance
+from nego_v2.evaluation import assert_invariants, initial_state
+from nego_v2.runtime_paths import RuntimePaths
+from nego_v2.scenario import normalize, preset
 import test_v2_http
 from test_v2_intake_model import fake_gateway, response
 

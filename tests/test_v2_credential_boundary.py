@@ -6,7 +6,7 @@ import unittest
 
 import test_v2_http
 from test_v2_intake_model import fake_gateway, response
-from scenario import preset, credential_fields
+from nego_v2.scenario import preset, credential_fields
 
 
 class CredentialBoundaryTests(unittest.TestCase):

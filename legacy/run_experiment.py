@@ -9,12 +9,12 @@ from pathlib import Path
 from statistics import median
 from time import perf_counter
 
-import db
-from baselines import RuleAgentPool, compute_period_metrics, get_round_orders, solve_full_info_optimum
-from config import ENTERPRISES, SCENARIOS
-from export_replay import export_replay_html
-from market import MarketEnv
-from pi_agents import MODELS, MockAgentPool, PiAgentPool
+from legacy import db
+from legacy.baselines import RuleAgentPool, compute_period_metrics, get_round_orders, solve_full_info_optimum
+from legacy.config import ENTERPRISES, SCENARIOS
+from legacy.export_replay import export_replay_html
+from legacy.market import MarketEnv
+from legacy.pi_agents import MODELS, MockAgentPool, PiAgentPool
 
 
 TOKEN_FIELDS = ("input_tokens", "output_tokens", "cache_read_tokens", "cache_write_tokens", "total_tokens")

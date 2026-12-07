@@ -9,11 +9,11 @@ import sys
 import tempfile
 import unittest
 
-from replay_v2 import collect, render
-from runtime_paths import RuntimePaths, isolated_temp_dir
-from scenario import preset
-from session import SessionService
-from storage_v2 import Store, Conflict, dumps
+from nego_v2.replay_v2 import collect, render
+from nego_v2.runtime_paths import RuntimePaths, isolated_temp_dir
+from nego_v2.scenario import preset
+from nego_v2.session import SessionService
+from nego_v2.storage_v2 import Store, Conflict, dumps
 from tools.recompute_export import verify
 
 

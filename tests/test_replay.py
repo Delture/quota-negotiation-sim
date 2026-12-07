@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import subprocess
 import sys
@@ -6,10 +7,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from config import MAX_ROUNDS
-from db import create_run, load_run_for_replay, save_period_snapshot, save_round
-from export_replay import export_replay_html
-from market import MarketEnv
+from legacy.config import MAX_ROUNDS
+from legacy.db import create_run, load_run_for_replay, save_period_snapshot, save_round
+from legacy.export_replay import export_replay_html
+from legacy.market import MarketEnv
 
 
 ORDER = list("ABCDE")
@@ -106,9 +107,9 @@ class ReplayExportTests(unittest.TestCase):
             comparison_path = root / "对比.json"
             comparison_path.write_text(json.dumps(comparison, ensure_ascii=False), encoding="utf-8-sig")
             subprocess.run([
-                sys.executable, "-B", str(PROJECT / "export_replay.py"), "--db", str(database),
+                sys.executable, "-B", "-m", "legacy.export_replay", "--db", str(database),
                 "--run-ids", str(second), str(first), "--output", str(output), "--comparison", str(comparison_path),
-            ], cwd=root, check=True, capture_output=True)
+            ], cwd=root, env={**os.environ, "PYTHONPATH": str(PROJECT)}, check=True, capture_output=True)
             payload = self.extract(output)
             self.assertEqual([r["run"]["id"] for r in payload["runs"]], [second, first])
             self.assertTrue(payload["runs"][0]["run"]["metadata"]["hide_reason"])

@@ -82,7 +82,7 @@ if __name__=='__main__':
     result=verify(json.loads(args.export.read_text(encoding='utf-8-sig')))
     text=json.dumps(result,ensure_ascii=False,indent=2)
     if args.report:
-        from runtime_paths import RuntimePaths
+        from nego_v2.runtime_paths import RuntimePaths
         paths=RuntimePaths.create().activate()
         target=paths.checked(args.report)
         paths.directory(target.parent)

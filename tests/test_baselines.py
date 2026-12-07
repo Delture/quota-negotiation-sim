@@ -2,10 +2,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from baselines import RuleAgentPool, compute_period_metrics, get_round_orders, solve_full_info_optimum
-from config import SCENARIOS, calc_bill, calc_utility
-from db import create_run, load_run_for_replay, save_period_snapshot, save_round
-from market import MarketEnv
+from legacy.baselines import RuleAgentPool, compute_period_metrics, get_round_orders, solve_full_info_optimum
+from legacy.config import SCENARIOS, calc_bill, calc_utility
+from legacy.db import create_run, load_run_for_replay, save_period_snapshot, save_round
+from legacy.market import MarketEnv
 
 
 class BaselineTests(unittest.TestCase):

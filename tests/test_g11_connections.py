@@ -7,11 +7,11 @@ import tempfile
 import threading
 import unittest
 
-from connections import ConnectionRegistry
-from model_gateway import Gateway, GatewayError
-from runtime_paths import RuntimePaths
-from scenario import normalize, preset
-from storage_v2 import Store, Conflict
+from nego_v2.connections import ConnectionRegistry
+from nego_v2.model_gateway import Gateway, GatewayError
+from nego_v2.runtime_paths import RuntimePaths
+from nego_v2.scenario import normalize, preset
+from nego_v2.storage_v2 import Store, Conflict
 from test_v2_intake_model import fake_gateway, response
 
 

@@ -9,8 +9,8 @@ import json
 from pathlib import Path
 import sys
 
-import projections
-from storage_v2 import digest
+from nego_v2 import projections
+from nego_v2.storage_v2 import digest
 
 
 SOURCE_NAMES = ('concession.py', 'policies.py', 'scenario.py', 'evaluation.py', 'electricity.py')
@@ -54,7 +54,7 @@ def rebuild(event, principal):
     if frozen.get('view_hash') != digest(view) or frozen.get('input_hash') != digest(
             {'view': view, 'memory': memory, 'settings': settings}):
         return {**base, 'reason': 'input_hash_mismatch'}
-    from concession import candidates
+    from nego_v2.concession import candidates
     bundle = candidates(view, memory, settings)
     if bundle['hash'] != audit['candidate_hash']:
         return {**base, 'reason': 'candidate_hash_mismatch', 'expected_hash': audit['candidate_hash'],

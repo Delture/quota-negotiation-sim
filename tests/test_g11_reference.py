@@ -3,9 +3,9 @@ from copy import deepcopy
 from decimal import Decimal
 import unittest
 
-from evaluation import evaluate_trade, initial_state
-from references import bilateral_nash, remaining_opportunities
-from scenario import normalize, preset
+from nego_v2.evaluation import evaluate_trade, initial_state
+from nego_v2.references import bilateral_nash, remaining_opportunities
+from nego_v2.scenario import normalize, preset
 
 
 def teaching(budget='100', gain='12', loss='4', precision=0):
@@ -96,7 +96,7 @@ class ReferenceTests(unittest.TestCase):
         # scenario inputs cannot contain sub-grid valuations. Test grid helpers
         # via a mock full-information interval independently of that formatting.
         from unittest.mock import patch
-        with patch('references._terms', return_value=(Decimal('.7'), Decimal('.2'), Decimal('.2'), Decimal('.7'),
+        with patch('nego_v2.references._terms', return_value=(Decimal('.7'), Decimal('.2'), Decimal('.2'), Decimal('.7'),
                    Decimal(1), Decimal(0), Decimal(1))):
             result = bilateral_nash(config, initial_state(config), 'A', 'B')
         self.assertEqual(result['status'], 'infeasible_positive_trade')

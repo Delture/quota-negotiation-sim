@@ -16,10 +16,10 @@ from pathlib import Path
 from time import monotonic
 from urllib.parse import urlsplit
 
-from config import ENTERPRISES, calc_bill, calc_utility
+from legacy.config import ENTERPRISES, calc_bill, calc_utility
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 PI_PACKAGE = Path("node_modules/@earendil-works/pi-coding-agent")
 PI_ENTRIES = ("dist/bundle/cli.js", "dist/cli.js")
 MODELS = {"magpie": "workbuddy/deepseek-v4.1-flash", "deepseek": "deepseek-flash"}
@@ -394,7 +394,7 @@ class PiAgentPool:
         elif backend == "magpie":
             config = resource_path("pi_config/models.json").read_text(encoding="utf-8")
         # pi 还会写 auth.json、models-store.json，所以在临时目录使用项目配置。
-        from runtime_paths import isolated_temp_dir
+        from nego_v2.runtime_paths import isolated_temp_dir
         self._profile = tempfile.TemporaryDirectory(prefix="market-pi-", dir=isolated_temp_dir())
         env["PI_CODING_AGENT_DIR"] = self._profile.name
         if config is not None:

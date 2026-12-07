@@ -2,8 +2,8 @@
 
 from collections import Counter, defaultdict
 
-from config import ENTERPRISES, MAX_COMP_PER_UNIT, MAX_ROUNDS, calc_bill, calc_utility
-from market import MarketEnv
+from legacy.config import ENTERPRISES, MAX_COMP_PER_UNIT, MAX_ROUNDS, calc_bill, calc_utility
+from legacy.market import MarketEnv
 
 
 def get_round_orders(run_index: int, max_rounds: int = MAX_ROUNDS) -> list[list[str]]:

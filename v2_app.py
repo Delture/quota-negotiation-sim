@@ -14,16 +14,16 @@ import threading
 from urllib.parse import urlsplit,parse_qs
 from uuid import uuid4
 
-from runtime_paths import RuntimePaths
-from storage_v2 import Store,Conflict,dumps,digest
-from session import SessionService
-import scenario
-import intake
-import projections
-import replay_v2
-import legacy_v2
-from evaluation import evaluate_trade
-from model_gateway import GatewayError,summarize_costs
+from nego_v2.runtime_paths import RuntimePaths
+from nego_v2.storage_v2 import Store,Conflict,dumps,digest
+from nego_v2.session import SessionService
+from nego_v2 import scenario
+from nego_v2 import intake
+from nego_v2 import projections
+from nego_v2 import replay_v2
+from nego_v2 import legacy_v2
+from nego_v2.evaluation import evaluate_trade
+from nego_v2.model_gateway import GatewayError,summarize_costs
 
 
 class App:
@@ -198,13 +198,13 @@ class Handler(BaseHTTPRequestHandler):
             owner()
             config=scenario.preset('electricity',integer('count',2))
             if q.get('format',['json'])[0]=='csv':
-                from electricity import export_csv
+                from nego_v2.electricity import export_csv
                 return ('\ufeff'+export_csv(config)).encode('utf-8'),'text/csv','electricity-agents.csv'
-            from electricity import external
+            from nego_v2.electricity import external
             return dumps(external(config)).encode('utf-8'),'application/json','electricity-scenario.json'
         if path=='/api/v2/comparisons/prepare' and write:
             owner()
-            from comparison import prepare
+            from nego_v2.comparison import prepare
             connection_id=body.get('connection_id')
             version=None
             if connection_id:version=service.registry.get(connection_id)['connection_version']
@@ -217,7 +217,7 @@ class Handler(BaseHTTPRequestHandler):
                 return json.loads(c.execute('SELECT data FROM g11_comparison_plans WHERE id=?',(plan['comparison_id'],)).fetchone()[0])
         if path=='/api/v2/comparisons/report' and write:
             owner()
-            from comparison import assigned_sessions,report_plan
+            from nego_v2.comparison import assigned_sessions,report_plan
             comparison_id=body.get('comparison_id')
             if not isinstance(comparison_id,str):raise ValueError('comparison_requires_saved_plan')
             with store.lock:
@@ -292,7 +292,7 @@ class Handler(BaseHTTPRequestHandler):
                         gateway=service.registry.gateway(body['connection_id'],connection['connection_version'])
                         binding={k:connection[k] for k in ('connection_id','connection_version','config_hash','model')}
                         if binding!=old:
-                            from storage_v2 import now
+                            from nego_v2.storage_v2 import now
                             draft.setdefault('connection_binding_history',[]).append({'previous':old or None,'binding':binding,'timestamp':now()})
                             draft['connection_binding']=binding
                     draft=intake.extract(draft,body['text'],gateway=gateway,on_attempt=lambda a:store.record_call(None,a))
@@ -341,12 +341,12 @@ class Handler(BaseHTTPRequestHandler):
             result['events']=[v for e in result['events'] if (v:=projections.event(e,p)) is not None]
             return result
         if sub=='evidence' and not write:
-            from decision_evidence import for_event
+            from nego_v2.decision_evidence import for_event
             seq=integer('event_seq')
             if seq is None:raise ValueError('event_seq_required')
             return for_event(store,sid,seq,p,integer('cursor_seq',seq))
         if sub=='overview' and not write:
-            from workbench import overview
+            from nego_v2.workbench import overview
             return overview(store,sid,p,integer('at_seq'))
         if sub=='series' and not write:
             aid=q.get('agent_id',[''])[0]
@@ -357,7 +357,7 @@ class Handler(BaseHTTPRequestHandler):
             snap=store.get(sid,body.get('cursor_seq'))
             terms=dict(body)
             if 'quantity_kwh' in terms:
-                from electricity import quantity_ticks, active
+                from nego_v2.electricity import quantity_ticks, active
                 if not active(snap['config']):raise ValueError('kwh_requires_electricity_model')
                 terms['qty']=quantity_ticks(snap['config'],terms['quantity_kwh'])
             return projections.evaluation(evaluate_trade(snap['config'],snap['state'],terms),p,preview=True)
@@ -370,7 +370,7 @@ class Handler(BaseHTTPRequestHandler):
             owner();return service.reference(store.get(sid)['config'])
         if sub=='diagnostics' and not write:
             owner()
-            from references import bilateral_nash,remaining_opportunities
+            from nego_v2.references import bilateral_nash,remaining_opportunities
             snap=store.get(sid,integer('at_seq'))
             result={'cursor_seq':integer('at_seq',snap['last_seq']),'state_version':snap['state']['state_version'],
                     'reference':service.reference(snap['config']),

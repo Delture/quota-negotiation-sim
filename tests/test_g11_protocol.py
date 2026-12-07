@@ -4,12 +4,12 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from engine_v2 import advance
-from evaluation import initial_state, assert_invariants
-from scenario import normalize,preset
-from runtime_paths import RuntimePaths,isolated_temp_dir
-from storage_v2 import Store
-import projections
+from nego_v2.engine_v2 import advance
+from nego_v2.evaluation import initial_state, assert_invariants
+from nego_v2.scenario import normalize,preset
+from nego_v2.runtime_paths import RuntimePaths,isolated_temp_dir
+from nego_v2.storage_v2 import Store
+from nego_v2 import projections
 
 
 def fixture():

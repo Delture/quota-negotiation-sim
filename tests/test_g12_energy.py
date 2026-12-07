@@ -4,13 +4,13 @@ from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, localcontext
 import json
 import unittest
 
-import electricity
-from scenario import normalize, preset, preview, import_csv, ValidationError
-from evaluation import initial_state, metrics, evaluate_trade, assert_invariants
-from engine_v2 import advance
-from policies import agent_view, own_effect, parse_action
-from concession import candidates, rule_decide, hybrid_decide
-from references import bilateral_nash
+from nego_v2 import electricity
+from nego_v2.scenario import normalize, preset, preview, import_csv, ValidationError
+from nego_v2.evaluation import initial_state, metrics, evaluate_trade, assert_invariants
+from nego_v2.engine_v2 import advance
+from nego_v2.policies import agent_view, own_effect, parse_action
+from nego_v2.concession import candidates, rule_decide, hybrid_decide
+from nego_v2.references import bilateral_nash
 
 D = Decimal
 

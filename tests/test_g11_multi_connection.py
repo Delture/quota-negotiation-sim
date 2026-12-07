@@ -5,8 +5,8 @@ import threading
 import unittest
 from uuid import uuid4
 
-from runtime_paths import RuntimePaths
-from scenario import preset
+from nego_v2.runtime_paths import RuntimePaths
+from nego_v2.scenario import preset
 from v2_app import create_server
 import test_v2_http
 from test_v2_intake_model import fake_gateway, response

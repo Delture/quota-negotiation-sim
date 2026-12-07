@@ -12,8 +12,8 @@ from uuid import uuid4
 sys.dont_write_bytecode=True
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
-from runtime_paths import RuntimePaths
-from storage_v2 import Store
+from nego_v2.runtime_paths import RuntimePaths
+from nego_v2.storage_v2 import Store
 
 
 def main(argv=None):

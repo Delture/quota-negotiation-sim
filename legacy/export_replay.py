@@ -4,13 +4,13 @@ import argparse
 import json
 from pathlib import Path
 
-import db
-from baselines import solve_full_info_optimum
-from config import BASE_FEE, MAX_ROUNDS, SCENARIOS
-from market import MarketEnv
+from legacy import db
+from legacy.baselines import solve_full_info_optimum
+from legacy.config import BASE_FEE, MAX_ROUNDS, SCENARIOS
+from legacy.market import MarketEnv
 
 
-TEMPLATE = Path(__file__).resolve().parent / "web" / "replay_template.html"
+TEMPLATE = Path(__file__).resolve().parent.parent / "web" / "replay_template.html"
 PLACEHOLDER = "__REPLAY_DATA_JSON__"
 
 

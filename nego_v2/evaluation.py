@@ -3,8 +3,8 @@
 from copy import deepcopy
 from decimal import Decimal, localcontext, ROUND_CEILING, ROUND_FLOOR
 
-from scenario import decimal_text
-from electricity import active as is_energy, energy, supply_ticks, pool_ticks, term_units, quantity_ticks, precise_decimal, METRICS_VERSION as ENERGY_METRICS_VERSION
+from nego_v2.scenario import decimal_text
+from nego_v2.electricity import active as is_energy, energy, supply_ticks, pool_ticks, term_units, quantity_ticks, precise_decimal, METRICS_VERSION as ENERGY_METRICS_VERSION
 
 
 METRICS_VERSION = "quota_metrics_v2.0"

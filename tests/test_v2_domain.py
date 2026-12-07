@@ -5,9 +5,9 @@ from decimal import Decimal
 import json
 import unittest
 
-from engine_v2 import advance
-from evaluation import assert_invariants, evaluate_trade, initial_state, metrics
-from scenario import ValidationError, decimal_text, import_csv, normalize, preset, preview
+from nego_v2.engine_v2 import advance
+from nego_v2.evaluation import assert_invariants, evaluate_trade, initial_state, metrics
+from nego_v2.scenario import ValidationError, decimal_text, import_csv, normalize, preset, preview
 
 
 def offers(events):

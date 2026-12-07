@@ -11,8 +11,8 @@ import unittest
 from urllib.request import ProxyHandler, Request, build_opener
 from uuid import uuid4
 
-from runtime_paths import RuntimePaths
-from scenario import preset
+from nego_v2.runtime_paths import RuntimePaths
+from nego_v2.scenario import preset
 from tools.recompute_export import verify
 from v2_app import create_server
 

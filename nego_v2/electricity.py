@@ -119,7 +119,7 @@ def _zone(name):
 
 @precise_decimal
 def normalize(raw, draft=False):
-    from scenario import normalize as common_normalize, canonical_hash, ValidationError, credential_fields
+    from nego_v2.scenario import normalize as common_normalize, canonical_hash, ValidationError, credential_fields
     src = deepcopy(raw)
     errors = []
 
@@ -332,7 +332,7 @@ def preset(count=2):
 
 
 def import_csv(text, base):
-    from scenario import ValidationError, credential_fields
+    from nego_v2.scenario import ValidationError, credential_fields
     if not isinstance(text, str):
         raise ValueError('CSV须为UTF-8文本')
     reader = csv.DictReader(io.StringIO(text.lstrip('\ufeff')))

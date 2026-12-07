@@ -11,8 +11,8 @@ import hashlib
 import json
 from uuid import uuid4
 
-from model_gateway import GatewayError
-from scenario import normalize, ValidationError, credential_fields
+from nego_v2.model_gateway import GatewayError
+from nego_v2.scenario import normalize, ValidationError, credential_fields
 
 
 MAPPER_VERSION = "intake_mapper_v2.0"
@@ -368,7 +368,7 @@ def extract(draft, text, gateway=None, on_attempt=None, *, author="owner", cance
     authorized = {key: result[key] for key in ("summary", "candidate", "requirements", "sources", "messages", "open_issues")}
 
     def validate_suggestion(value):
-        from model_gateway import parse_json
+        from nego_v2.model_gateway import parse_json
         parsed = parse_json(value)
         if credential_fields(parsed):
             # The failed attempt remains auditable, but a generated credential

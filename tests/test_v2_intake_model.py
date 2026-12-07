@@ -7,9 +7,9 @@ import threading
 import time
 import unittest
 
-import intake
-from model_gateway import Gateway, GatewayError, parse_json, summarize_costs
-from scenario import preset
+from nego_v2 import intake
+from nego_v2.model_gateway import Gateway, GatewayError, parse_json, summarize_costs
+from nego_v2.scenario import preset
 
 
 def response(content=None, usage=True, cost=None):

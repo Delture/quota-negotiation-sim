@@ -4,11 +4,11 @@ from decimal import Decimal
 import json
 import unittest
 
-from concession import candidates, concession_price, hybrid_decide, own_interval, rule_decide
-from engine_v2 import advance
-from evaluation import initial_state
-from policies import agent_view, own_effect, rule_action
-from scenario import preset
+from nego_v2.concession import candidates, concession_price, hybrid_decide, own_interval, rule_decide
+from nego_v2.engine_v2 import advance
+from nego_v2.evaluation import initial_state
+from nego_v2.policies import agent_view, own_effect, rule_action
+from nego_v2.scenario import preset
 
 
 class CandidateTests(unittest.TestCase):

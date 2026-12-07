@@ -1,9 +1,9 @@
 import json
 
-from comparison import prepare
-from evaluation import assert_invariants, initial_state
-from policies import rule_action
-from scenario import normalize, preset
+from nego_v2.comparison import prepare
+from nego_v2.evaluation import assert_invariants, initial_state
+from nego_v2.policies import rule_action
+from nego_v2.scenario import normalize, preset
 
 
 def scenario_case(count, limited=False):

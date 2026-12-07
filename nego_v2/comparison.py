@@ -6,9 +6,9 @@ from decimal import Decimal
 import hashlib
 import json
 
-from model_gateway import summarize_costs
-from references import remaining_opportunities, WELFARE_SCOPE
-from scenario import normalize
+from nego_v2.model_gateway import summarize_costs
+from nego_v2.references import remaining_opportunities, WELFARE_SCOPE
+from nego_v2.scenario import normalize
 
 
 COMPARISON_VERSION = 'three_strategy_comparison_v1'
@@ -80,7 +80,7 @@ def prepare(config, connection_id=None, connection_version=None, observation_cyc
             'controls': controls, 'conditions': rows, 'notes': list(LIMITS), 'auto_started': False}
 
 
-from electricity import precise_decimal
+from nego_v2.electricity import precise_decimal
 
 
 @precise_decimal
@@ -92,7 +92,7 @@ def welfare_reference(config):
     for agent in config['agents']:
         blocks.extend(((-(Decimal(agent['a']) + Decimal(agent['h']) - fee), agent['id'], 0, agent['m']),
                        (-(Decimal(agent['b']) - fee), agent['id'], 1, agent['d'] - agent['m'])))
-    from electricity import supply_ticks
+    from nego_v2.electricity import supply_ticks
     supply = supply_ticks(config)
     for negative, aid, segment, capacity in sorted(blocks):
         if supply <= 0 or negative > 0:
@@ -172,7 +172,7 @@ def summary(export, condition_id=None, elapsed_seconds=None, include_opportuniti
                   delivery_slot=config['resource']['delivery_slot'],
                   quantity_encoding='business_units')
     if config['model_version']=='electricity_single_slot_v1':
-        from electricity import energy
+        from nego_v2.electricity import energy
         result.update(initial_shortage_quanta=initial_shortage,final_shortage_quanta=totals['summary']['shortage'],
                       initial_shortage_kwh=energy(config,initial_shortage),
                       final_shortage_kwh=energy(config,totals['summary']['shortage']),

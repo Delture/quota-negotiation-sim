@@ -4,13 +4,13 @@ import tempfile
 from pathlib import Path
 import unittest
 
-from scenario import preset
-from engine_v2 import advance
-from policies import agent_view
-from concession import rule_decide
-from storage_v2 import Store
-from runtime_paths import RuntimePaths, isolated_temp_dir
-import replay_v2
+from nego_v2.scenario import preset
+from nego_v2.engine_v2 import advance
+from nego_v2.policies import agent_view
+from nego_v2.concession import rule_decide
+from nego_v2.storage_v2 import Store
+from nego_v2.runtime_paths import RuntimePaths, isolated_temp_dir
+from nego_v2 import replay_v2
 from tools.recompute_energy_export import verify, VerificationError
 
 
@@ -66,7 +66,7 @@ class RecomputeTests(unittest.TestCase):
         # Aliases are independently checked, never trusted for the oracle.
         with self.assertRaisesRegex(VerificationError, 'config hash'):
             verify(data)
-        from scenario import canonical_hash
+        from nego_v2.scenario import canonical_hash
         data['session']['config']['config_hash'] = canonical_hash(data['session']['config'])
         with self.assertRaisesRegex(VerificationError, 'alias'):
             verify(data)

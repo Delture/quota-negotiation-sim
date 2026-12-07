@@ -13,13 +13,13 @@ import time
 import unittest
 from uuid import uuid4
 
-from evaluation import assert_invariants
-from model_gateway import summarize_costs
-from policies import agent_view
-from runtime_paths import RuntimePaths, isolated_temp_dir
-from scenario import preset
-from session import SessionService
-from storage_v2 import Store, Conflict
+from nego_v2.evaluation import assert_invariants
+from nego_v2.model_gateway import summarize_costs
+from nego_v2.policies import agent_view
+from nego_v2.runtime_paths import RuntimePaths, isolated_temp_dir
+from nego_v2.scenario import preset
+from nego_v2.session import SessionService
+from nego_v2.storage_v2 import Store, Conflict
 from test_v2_intake_model import fake_gateway, response
 
 
@@ -199,7 +199,7 @@ class RuntimeTests(unittest.TestCase):
             self.service.submit_action(sid, {**action, "action_id": "new-but-stale"})
 
     def test_cross_process_single_writer_and_reopen_after_close(self):
-        code = "from storage_v2 import Store,Conflict\nfrom pathlib import Path\nimport sys\ntry:\n Store(Path(sys.argv[1]))\nexcept Conflict:\n print('database_busy')\nelse:\n raise SystemExit('unexpected writer')"
+        code = "from nego_v2.storage_v2 import Store,Conflict\nfrom pathlib import Path\nimport sys\ntry:\n Store(Path(sys.argv[1]))\nexcept Conflict:\n print('database_busy')\nelse:\n raise SystemExit('unexpected writer')"
         result = subprocess.run([sys.executable, "-B", "-c", code, str(self.path)], capture_output=True, text=True,
                                 cwd=Path(__file__).resolve().parent.parent, timeout=10)
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -383,7 +383,7 @@ class RuntimeTests(unittest.TestCase):
             self.store.record_call(sid, {**record, "owner_id": "B"})
 
     def test_stop_generation_in_historical_cursor_and_late_commit_rejection(self):
-        from engine_v2 import advance
+        from nego_v2.engine_v2 import advance
         sid = self.new(count=2)["id"]
         self.sync_start(sid)
         previous = self.store.get(sid)

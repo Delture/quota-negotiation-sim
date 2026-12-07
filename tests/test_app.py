@@ -15,13 +15,13 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import ProxyHandler, Request, build_opener
 
-import app
-import db
-import pi_agents
-from baselines import RuleAgentPool, solve_full_info_optimum
-from config import ENTERPRISES, MAX_ROUNDS, SCENARIOS
-from market import MarketEnv
-from pi_agents import PiAgentPool, get_runtime_info, resolve_pi_command
+from legacy import app
+from legacy import db
+from legacy import pi_agents
+from legacy.baselines import RuleAgentPool, solve_full_info_optimum
+from legacy.config import ENTERPRISES, MAX_ROUNDS, SCENARIOS
+from legacy.market import MarketEnv
+from legacy.pi_agents import PiAgentPool, get_runtime_info, resolve_pi_command
 
 
 class RuntimeTests(unittest.TestCase):
@@ -39,11 +39,11 @@ class RuntimeTests(unittest.TestCase):
             (assets / "pi_config/models.json").write_text("{}", encoding="utf-8")
             with patch.object(sys, "executable", str(exe)), patch.object(sys, "frozen", True, create=True), \
                     patch.object(sys, "_MEIPASS", str(assets), create=True), \
-                    patch("pi_agents.shutil.which", return_value="system-pi"):
+                    patch("legacy.pi_agents.shutil.which", return_value="system-pi"):
                 self.assertEqual(resolve_pi_command(), ([str(node), str(cli)], "bundled"))
                 self.assertEqual(pi_agents.resource_path("pi_config/models.json"), assets / "pi_config/models.json")
                 probe = StringIO()
-                with patch("pi_agents.subprocess.run") as version, redirect_stdout(probe):
+                with patch("legacy.pi_agents.subprocess.run") as version, redirect_stdout(probe):
                     version.return_value.stdout = "1.7.0\n"
                     self.assertEqual(app.main(["--check-portable"]), 1)  # 此测试目录只有模型配置。
                     version.assert_called_once()
@@ -54,12 +54,12 @@ class RuntimeTests(unittest.TestCase):
                 self.assertFalse(result["portable_ready"])
                 cli.unlink()
                 self.assertEqual(resolve_pi_command(), (["system-pi"], "system"))
-                with patch("pi_agents.shutil.which", return_value=None):
+                with patch("legacy.pi_agents.shutil.which", return_value=None):
                     self.assertFalse(get_runtime_info()["pi_ready"])
                     self.assertEqual(resolve_pi_command(), ([], "missing"))
 
     def test_source_database_fallback_and_frozen_default(self):
-        with tempfile.TemporaryDirectory() as folder, patch("pi_agents.ROOT", Path(folder).resolve()) as root:
+        with tempfile.TemporaryDirectory() as folder, patch("legacy.pi_agents.ROOT", Path(folder).resolve()) as root:
             default, legacy = root / "data/negotiation.db", root / "output/negotiation.db"
             self.assertEqual(app.default_db_path(), default)
             db.create_run(legacy, {"method": "rule"})
@@ -72,7 +72,7 @@ class RuntimeTests(unittest.TestCase):
     def test_cli_opens_bound_url_and_closes_on_keyboard_interrupt(self):
         with tempfile.TemporaryDirectory() as folder, redirect_stdout(StringIO()), \
                 patch.object(app.LocalServer, "serve_forever", side_effect=KeyboardInterrupt), \
-                patch("app.webbrowser.open") as browser:
+                patch("legacy.app.webbrowser.open") as browser:
             args = ["--port", "0", "--db", str(Path(folder) / "cli.db")]
             self.assertEqual(app.main(args), 0)
             browser.assert_called_once()
@@ -190,7 +190,7 @@ class HttpAppTests(unittest.TestCase):
         page = pi_agents.resource_path("web/orca_app.html")
         if not page.is_file():
             page = pi_agents.resource_path("web/replay_template.html")
-        with patch("app.resource_path", return_value=page) as locate:
+        with patch("legacy.app.resource_path", return_value=page) as locate:
             status, html, headers = self.request("/")
         locate.assert_called_once_with("web/orca_app.html")
         self.assertEqual((status, headers.get_content_type(), html), (200, "text/html", page.read_bytes()))
@@ -274,8 +274,8 @@ class HttpAppTests(unittest.TestCase):
         key, header = "sample-private-api-key", "sample-private-header"
         body = dict(mode="pi", scenario="normal_100", preset="magpie", base_url="https://example.invalid/v1",
                     model="course-model", api_key=key, extra_headers={"X-Test": header})
-        with patch("pi_agents.resolve_pi_command", return_value=(["test-pi"], "system")), \
-                patch("pi_agents._PiProcess.prompt", side_effect=RuntimeError(f"测试网关错误 {key} {header}")):
+        with patch("legacy.pi_agents.resolve_pi_command", return_value=(["test-pi"], "system")), \
+                patch("legacy.pi_agents._PiProcess.prompt", side_effect=RuntimeError(f"测试网关错误 {key} {header}")):
             job = self.wait_for_job(self.start(body), "error")
         self.assertFalse(job["completed_run_ids"])
         _, replay, _ = self.request(f"/api/runs/{job['live_run_id']}")

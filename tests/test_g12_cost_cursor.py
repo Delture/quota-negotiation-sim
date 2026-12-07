@@ -7,11 +7,11 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-import projections
-import replay_v2
-import storage_v2
-from runtime_paths import RuntimePaths, isolated_temp_dir
-from scenario import preset
+from nego_v2 import projections
+from nego_v2 import replay_v2
+from nego_v2 import storage_v2
+from nego_v2.runtime_paths import RuntimePaths, isolated_temp_dir
+from nego_v2.scenario import preset
 
 
 class CostCursorTests(unittest.TestCase):

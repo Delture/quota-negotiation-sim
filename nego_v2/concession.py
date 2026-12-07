@@ -8,8 +8,8 @@ from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, localcontext
 import hashlib
 import json
 
-from policies import own_effect
-from electricity import precise_decimal
+from nego_v2.policies import own_effect
+from nego_v2.electricity import precise_decimal
 
 
 VERSION = 'rule_concession_v1'
@@ -320,7 +320,7 @@ def hybrid_context(bundle):
 
 
 def hybrid_decide(text, bundle):
-    from model_gateway import parse_json
+    from nego_v2.model_gateway import parse_json
     value = parse_json(text) if isinstance(text, str) else deepcopy(text)
     if not isinstance(value, dict) or set(value) - {'candidate_id', 'beta', 'reason'}:
         raise ValueError('invalid_candidate_selection_fields')

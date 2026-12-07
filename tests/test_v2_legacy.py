@@ -11,10 +11,10 @@ import unittest
 from urllib.error import HTTPError
 from urllib.request import ProxyHandler, Request, build_opener
 
-import db
-import legacy_v2
-from market import MarketEnv
-from runtime_paths import RuntimePaths
+from legacy import db
+from nego_v2 import legacy_v2
+from legacy.market import MarketEnv
+from nego_v2.runtime_paths import RuntimePaths
 from v2_app import create_server
 
 

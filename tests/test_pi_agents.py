@@ -8,9 +8,9 @@ from pathlib import Path
 from time import monotonic
 from unittest.mock import patch
 
-from config import ENTERPRISES, MAX_ROUNDS
-from market import MarketEnv
-from pi_agents import MockAgentPool, PiAgentPool, _parse_action, _round_prompt
+from legacy.config import ENTERPRISES, MAX_ROUNDS
+from legacy.market import MarketEnv
+from legacy.pi_agents import MockAgentPool, PiAgentPool, _parse_action, _round_prompt
 
 
 def views(env, hide_reason=False):
@@ -82,7 +82,7 @@ class OfflineAgentTests(unittest.TestCase):
                 _parse_action(json.dumps(invalid), False)
 
     def test_bad_reply_and_timeout_are_separate(self):
-        with patch("pi_agents.shutil.which", return_value="test-pi"):
+        with patch("legacy.pi_agents.shutil.which", return_value="test-pi"):
             pool = PiAgentPool(hide_reason=True)
         self.addCleanup(pool.close)
         with patch.object(pool._agents["A"], "prompt", return_value="格式错误"), \
@@ -94,7 +94,7 @@ class OfflineAgentTests(unittest.TestCase):
         self.assertEqual((stats["parse_errors"], stats["timeouts"], set(stats["errors"])), (1, 1, {"A", "B"}))
 
     def test_waits_for_settled_after_retry(self):
-        with patch("pi_agents.shutil.which", return_value="test-pi"):
+        with patch("legacy.pi_agents.shutil.which", return_value="test-pi"):
             pool = PiAgentPool()
         self.addCleanup(pool.close)
         agent = pool._agents["A"]
@@ -117,8 +117,8 @@ class OfflineAgentTests(unittest.TestCase):
         self.assertEqual((stats["total_tokens"], stats["errors"]), (9, {}))
 
     def test_deepseek_key_sources(self):
-        with tempfile.TemporaryDirectory() as folder, patch("pi_agents.ROOT", Path(folder)), \
-             patch("pi_agents.shutil.which", return_value="test-pi"):
+        with tempfile.TemporaryDirectory() as folder, patch("legacy.pi_agents.ROOT", Path(folder)), \
+             patch("legacy.pi_agents.shutil.which", return_value="test-pi"):
             (Path(folder) / ".env").write_text("DEEPSEEK_API_KEY='local-test-key'\n", encoding="utf-8")
             for env_key, expected in (("", "local-test-key"), ("override-key", "override-key")):
                 with patch.dict(os.environ, DEEPSEEK_API_KEY=env_key):

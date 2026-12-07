@@ -12,8 +12,8 @@ import re
 import threading
 from uuid import uuid4
 
-from model_gateway import Gateway, GatewayError, _decimal
-from storage_v2 import Conflict, dumps, digest, now
+from nego_v2.model_gateway import Gateway, GatewayError, _decimal
+from nego_v2.storage_v2 import Conflict, dumps, digest, now
 
 
 PUBLIC_FIELDS = frozenset(('name', 'protocol', 'base_url', 'model', 'auth_mode', 'fake_gateway',
@@ -401,7 +401,7 @@ class ConnectionRegistry:
                                   (dumps(item),now(),gateway.id,operation_id))
         try:
             def parse(text):
-                from model_gateway import parse_json
+                from nego_v2.model_gateway import parse_json
                 result=parse_json(text)
                 if result.get('action')!='pass':raise ValueError('测试须返回 pass 动作')
                 return result

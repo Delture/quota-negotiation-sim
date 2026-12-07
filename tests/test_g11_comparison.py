@@ -4,12 +4,12 @@ from decimal import Decimal
 import json
 import unittest
 
-from comparison import prepare, instance_identity, summary, report, welfare_reference
-from concession import candidates, hybrid_context
-from engine_v2 import advance
-from evaluation import initial_state, metrics
-from policies import agent_view
-from scenario import preset
+from nego_v2.comparison import prepare, instance_identity, summary, report, welfare_reference
+from nego_v2.concession import candidates, hybrid_context
+from nego_v2.engine_v2 import advance
+from nego_v2.evaluation import initial_state, metrics
+from nego_v2.policies import agent_view
+from nego_v2.scenario import preset
 from g11_fixtures import matrix_plan, scenario_case, fake_decision
 
 

@@ -11,7 +11,7 @@ from pathlib import Path
 import sqlite3
 import sys
 
-from runtime_paths import RuntimePaths
+from nego_v2.runtime_paths import RuntimePaths
 
 
 TABLES = ('runs', 'actions', 'trades', 'period_snapshots')
@@ -102,7 +102,7 @@ def html(path, run_ids, paths=None):
             run['welfare_bounds'][snapshot['period_idx']] = bound
     payload = {'runs': runs, 'base_fee': 2, 'max_rounds': 5, 'compatibility': dict(COMPATIBILITY),
                'source': {'path': str(source), 'access': 'sqlite_mode_ro_query_only'}}
-    root = Path(sys.executable).resolve().parent if getattr(sys, 'frozen', False) else Path(__file__).resolve().parent
+    root = Path(sys.executable).resolve().parent if getattr(sys, 'frozen', False) else Path(__file__).resolve().parent.parent
     template = (root / 'web/replay_template.html').read_text(encoding='utf-8')
     marker = '__REPLAY_DATA_JSON__'
     if template.count(marker) != 1:

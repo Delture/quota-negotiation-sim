@@ -80,7 +80,7 @@ def normalize(raw, draft=False):
         raise ValidationError([dict(path="$", value=raw, code="invalid_format",
                                     message="场景须为 JSON 对象", suggestion="导入完整场景对象", line=None)])
     if raw.get('model_version') == 'electricity_single_slot_v1':
-        from electricity import normalize as normalize_electricity
+        from nego_v2.electricity import normalize as normalize_electricity
         return normalize_electricity(raw, draft=draft)
     src = deepcopy(raw)
     errors = []
@@ -212,7 +212,7 @@ def normalize(raw, draft=False):
             if policy.get('beta',1) not in (0.5,1,2,'0.5','1','2'):
                 error(path+'.policy.beta',policy.get('beta'),'让步档位只允许0.5、1、2')
             try:
-                from concession import _settings
+                from nego_v2.concession import _settings
                 settings=policy.get('settings',{})
                 if not isinstance(settings,dict): raise ValueError('策略settings须为对象')
                 _settings({**settings,**({'beta':policy['beta']} if 'beta' in policy else {})})
@@ -296,7 +296,7 @@ def preview(config):
     """Describe verified inputs without implying optimization feasibility."""
     config = normalize(config, draft=not config.get("agents"))
     if config['model_version'] == 'electricity_single_slot_v1':
-        from electricity import energy, supply_ticks, pool_ticks
+        from nego_v2.electricity import energy, supply_ticks, pool_ticks
         agents = config['agents']
         allocated = sum(a['initial_quota'] for a in agents)
         target = sum(a['m'] for a in agents)
@@ -323,10 +323,10 @@ def preview(config):
 
 def preset(name="cut_85", count=None):
     """Versioned synthetic presets. Five-agent parameters match the v1 source."""
-    from config import ENTERPRISES, SCENARIOS
+    from legacy.config import ENTERPRISES, SCENARIOS
 
     if name in ('electricity', 'electricity_single_slot_v1'):
-        from electricity import preset as electricity_preset
+        from nego_v2.electricity import preset as electricity_preset
         return electricity_preset(2 if count is None else count)
 
     if name not in SCENARIOS and name not in ("two_firm", "synthetic", "normal", "two_firm_shortage_demo"):
@@ -373,7 +373,7 @@ def preset(name="cut_85", count=None):
 def import_csv(text, base):
     """Import an enterprise parameter table over resource/rules from a base config."""
     if base.get('model_version') == 'electricity_single_slot_v1':
-        from electricity import import_csv as import_energy_csv
+        from nego_v2.electricity import import_csv as import_energy_csv
         return import_energy_csv(text, base)
     if not isinstance(text, str):
         raise ValidationError([dict(path="$", value=None, code="invalid_format", message="CSV须为文本", suggestion="使用UTF-8 CSV", line=None)])

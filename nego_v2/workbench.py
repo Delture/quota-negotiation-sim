@@ -2,8 +2,8 @@
 from decimal import Decimal
 import json
 
-from electricity import active, energy, precise_decimal
-import projections
+from nego_v2.electricity import active, energy, precise_decimal
+from nego_v2 import projections
 
 
 @precise_decimal

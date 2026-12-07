@@ -11,8 +11,8 @@ import sqlite3
 import threading
 from uuid import uuid4
 
-from evaluation import initial_state, metrics, METRICS_VERSION
-from runtime_paths import RuntimePaths
+from nego_v2.evaluation import initial_state, metrics, METRICS_VERSION
+from nego_v2.runtime_paths import RuntimePaths
 
 
 def now():
@@ -414,7 +414,7 @@ class Store:
             return None,details
 
     def reserve_call(self,sid,item,run,elapsed=0):
-        from model_gateway import GatewayError
+        from nego_v2.model_gateway import GatewayError
         with self.transaction() as c:
             status=c.execute('SELECT status FROM v2_sessions WHERE id=?',(sid,)).fetchone()
             if not status or status[0] not in ('running','pause_requested'):
@@ -579,7 +579,7 @@ class Store:
         The original state, boundaries and events are immutable inputs. A failure
         restores the previous sample table, including any pre-existing damage.
         """
-        from evaluation import evaluate_trade, assert_invariants
+        from nego_v2.evaluation import evaluate_trade, assert_invariants
         known={'initial','action','offer','counter','accepted','rejected','blocked','expired','superseded','trade','cycle_end','passed',
                'cycle_started','request_started','reply_received','cycle_aborted','interrupted','command','connection_rebound','completed'}
         with self.transaction() as c:

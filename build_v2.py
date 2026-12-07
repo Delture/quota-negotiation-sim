@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parent
-from runtime_paths import RuntimePaths
+from nego_v2.runtime_paths import RuntimePaths
 
 APP_VERSION = '2.0.0-g1.2'
 ASSETS = ('web/v2.html', 'web/v2.js', 'web/v2.css', 'web/replay_template.html')
@@ -99,7 +99,7 @@ def snapshot_source(destination):
     destination.mkdir()
     for path in sorted(ROOT.glob('*.py')):
         shutil.copy2(path, destination / path.name)
-    for folder in ('web', 'scenarios', 'pi_config', 'desktop', 'docs', 'tools', 'tests'):
+    for folder in ('nego_v2', 'legacy', 'web', 'scenarios', 'pi_config', 'desktop', 'docs', 'tools', 'tests'):
         source = ROOT / folder
         if not source.is_dir():
             continue
@@ -141,7 +141,7 @@ def build(paths, env, *, backend_only=False, tag=None, acceptance=False):
     audit_source = package / 'audit_source'
     audit_source.mkdir()
     for name in ('concession.py','policies.py','scenario.py','evaluation.py','electricity.py'):
-        shutil.copy2(snapshot / name, audit_source / name)
+        shutil.copy2(snapshot / 'nego_v2' / name, audit_source / name)
     for relative in ASSETS:
         target = package / relative
         target.parent.mkdir(parents=True, exist_ok=True)

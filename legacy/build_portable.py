@@ -12,11 +12,11 @@ import tempfile
 from contextlib import closing
 from pathlib import Path
 
-from pi_agents import PI_PACKAGE
-from run_experiment import make_plan, period_names
+from legacy.pi_agents import PI_PACKAGE
+from legacy.run_experiment import make_plan, period_names
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / "build"
 DIST = ROOT / "dist"
 NAME = "QuotaNegotiation-Portable"
@@ -104,7 +104,7 @@ def build(seed=None, *, for_mygo=False):
         destination = package / ("seed/negotiation.db" if for_mygo else "data/negotiation.db")
         if for_mygo and seed is None and not source.exists():
             for scenario in ("two_period", "tight_budget_100"):
-                subprocess.run([sys.executable, ROOT / "run_experiment.py", "--mode", "rule",
+                subprocess.run([sys.executable, ROOT / "legacy/run_experiment.py", "--mode", "rule",
                                 "--scenario", scenario, "--db", destination,
                                 "--export-html", work / "replay.html"], check=True, cwd=ROOT)
         else:
@@ -113,7 +113,7 @@ def build(seed=None, *, for_mygo=False):
         subprocess.run([sys.executable, "-m", "PyInstaller", "--onedir", "--console", "--noupx",
                         "--noconfirm", "--log-level", "WARN", "--name", exe_name,
                         "--distpath", work, "--workpath", work / "pyinstaller", "--specpath", work,
-                        ROOT / "app.py"], check=True, cwd=ROOT)
+                        ROOT / "legacy/app.py"], check=True, cwd=ROOT)
         for entry in (work / exe_name).iterdir():
             entry.rename(package / entry.name)
         for relative in ASSETS:

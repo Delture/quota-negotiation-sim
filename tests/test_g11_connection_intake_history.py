@@ -1,8 +1,8 @@
 """Used intake connections cannot be deleted as though they were unused."""
 import unittest
 
-from runtime_paths import RuntimePaths
-from scenario import preset
+from nego_v2.runtime_paths import RuntimePaths
+from nego_v2.scenario import preset
 import test_v2_http
 from test_v2_intake_model import fake_gateway, response
 

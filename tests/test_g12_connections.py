@@ -9,10 +9,10 @@ import threading
 import unittest
 from uuid import uuid4
 
-from connections import ConnectionRegistry
-from model_gateway import GatewayError
-from runtime_paths import RuntimePaths
-from storage_v2 import Store, dumps, now
+from nego_v2.connections import ConnectionRegistry
+from nego_v2.model_gateway import GatewayError
+from nego_v2.runtime_paths import RuntimePaths
+from nego_v2.storage_v2 import Store, dumps, now
 from test_v2_intake_model import fake_gateway, response
 
 
